@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Bark review pack</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A review pack for a children's cartoon about twelve dogs in Central Park. It shows each dog's turnaround and expression sheet, the ten scenes and four songs of Episode 1 "Who Took the Toys?", its new side characters, props and sets, the first test stills, and a short form of approvals and open questions with a button to copy the answers. Bright park colours with rounded cartoon lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#16241b,#eef5ef);--soft:light-dark(#4b5b50,#b9c9bd);
+--sky:light-dark(#cdeaff,#14324a);--park:light-dark(#1f6b3f,#7fd3a0);--parkbg:light-dark(#e6f4ea,#132a1d);
+--pop:light-dark(#e2453a,#ff8a7d);--card:light-dark(#ffffff,#17251c);--line:light-dark(#d9e3dc,#2a3d30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block;border-radius:10px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+p{max-width:68ch;margin:.4em 0 .9em}
+a{color:var(--park)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero img{box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+.lede{font-size:19px}
+.asks{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.asks li{background:var(--card);border-radius:12px;padding:10px 14px;font-weight:600}
+.asks b{color:var(--pop)}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;text-decoration:none;font-weight:800;color:var(--ink);padding:10px 14px;border-radius:999px;background:var(--parkbg)}
+.scroll{overflow-x:auto}
+.green{background:var(--parkbg)}
+.dog{background:var(--card);border-radius:16px;padding:16px;margin:0 0 18px}
+.dog header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}
+.dog header p{margin:0;color:var(--soft);font-size:15px}
+.trio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start}
+.trio figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.note{border:1.5px solid var(--pop);padding:12px 16px;background:var(--card);border-radius:12px;font-size:15px}
+.scenes{margin:6px 0 18px;padding-left:1.6em;display:grid;gap:8px}
+.scenes li{font-size:16px}
+.scenes b{font-family:Fredoka,sans-serif;font-weight:700}
+.scenes span{color:var(--soft)}
+.ctrl{display:flex;gap:10px;margin:8px 0 18px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--park);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--park);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.songs{display:grid;gap:8px;margin:12px 0 22px}
+.song{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{background:var(--park);color:var(--bg);border-radius:8px;padding:8px 12px;font-weight:800;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:8px 0 18px}
+.facts div{font-size:15px;color:var(--soft)}.facts b{display:block;font:700 30px Fredoka,sans-serif;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:0 0 10px}
+.grid2 figure,.grid3 figure{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ul.ok,ul.fix{padding-left:1.2em;margin:.3em 0 1em}
+ul.fix li::marker{color:var(--pop)}
+.q{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.q h3{font-size:19px;margin-bottom:.3em}
+.q p{font-size:15px;color:var(--soft);margin:0 0 8px}
+textarea{width:100%;min-height:70px;font:16px Nunito,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.choice label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;cursor:pointer}
+.choice input{width:18px;height:18px}
+#copied{font-weight:800;color:var(--park)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trio figure:nth-child(2){grid-column:1/-1;order:-1}.song{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Central Bark is ready for your review</h1>
+   <p class="lede">The whole cast has new turnaround and expression sheets drawn from your locked model sheets, and the first test stills are in. Episode 1 is now your script, "Who Took the Toys?", and everyone else in it has been drawn in the same style. Nothing goes further until you say yes.</p>
+   <ul class="asks">
+    <li><b>1.</b> Look over the 12 dogs and say if any face, marking or outfit is off.</li>
+    <li><b>2.</b> Check we have your Episode 1 right, then look over Hudson, Richard, the squirrels, the props and the sets.</li>
+    <li><b>3.</b> Answer the 9 questions at the bottom. Your answers reach us as you type, so there is nothing to send.</li>
+   </ul>
+  </div>
+  <figure style="margin:0"><img src="img/gumbo_turn.jpg" alt="Gumbo from the front, three-quarter, side and back" width="1344" height="756"><figcaption>Gumbo, the mayor himself, from every side.</figcaption></figure>
+ </div>
+</section>
+
+<nav class="scroll" aria-label="Sections"><a href="#cast">The cast</a><a href="#episode">Episode 1</a><a href="#sidecast">Everyone else</a><a href="#test">Test stills</a><a href="#answers">Your answers</a></nav>
+
+<section class="band" id="cast">
+ <div class="wrap">
+  <h2>All 12 dogs keep your look, from every side and in every mood</h2>
+  <p>Each row shows your locked model sheet first, then the new turnaround (front, three-quarter, side and back) and six expressions: happy, sad, surprised, angry, scared and sleepy. Only the face and ears change between expressions. Coats, markings, collars and tags stay as you drew them.</p>
+  <p class="note">Two small things we noticed and are happy to fix if they bother you: Gumbo shows a little tan around his muzzle in the happy and surprised faces, and the logo on Boogie's cap reads more like a B than the lightning bolt on his sheet.</p>
+  <div id="dogs"></div>
+ </div>
+</section>
+
+<section class="band green" id="episode">
+ <div class="wrap">
+  <h2>Episode 1 is your script, "Who Took the Toys?"</h2>
+  <p>We have dropped our draft and are building from yours, word for word. Gumbo wakes up late for his park, the gang piles every toy together for the biggest playdate ever, and the toys vanish behind a tiny fluffy tail. The detectives follow it to three squirrels who built a clubhouse out of the toys because they had none of their own. Gumbo says everybody can play, and everyone learns to ask first.</p>
+  <div class="facts">
+   <div><b>10</b>scenes</div>
+   <div><b>30</b>minutes</div>
+   <div><b>4</b>of your songs</div>
+   <div><b>7</b>moments for the children</div>
+  </div>
+  <h3>Your songs, where your script puts them</h3>
+  <div class="songs" id="songs"></div>
+  <h3>The ten scenes</h3>
+  <ol class="scenes" id="scenes"></ol>
+  <p class="note">Next we storyboard your script, scene by scene. You'll see those stills before anything is animated.</p>
+ </div>
+</section>
+
+<section class="band" id="sidecast">
+ <div class="wrap">
+  <h2>Everyone else in your script, drawn to match the dogs</h2>
+  <p>Your script brings in new faces, toys and places. Each one is drawn in the same soft 3D style as the dogs, so they sit in a scene together. They have no names, tags or clothes we made up; you decide those.</p>
+  <article class="dog"><header><h3>Hudson</h3><p>A fluffy baby red-tailed hawk with one loose tail feather for his scene 5 clue</p></header>
+   <div class="grid2"><figure><img src="img/side_hudson_turn.jpg" alt="Hudson from the front, three-quarter, side and back" loading="lazy" width="1344" height="756"><figcaption>Turnaround</figcaption></figure>
+   <figure><img src="img/side_hudson_expr.jpg" alt="Hudson's six expressions" loading="lazy" width="1248" height="832"><figcaption>Happy, excited, surprised / sad, scared, sleepy</figcaption></figure></div></article>
+  <article class="dog"><header><h3>Richard</h3><p>A New York pigeon reporter with a red microphone</p></header>
+   <div class="grid3"><figure><img src="img/side_richard_turn.jpg" alt="Richard from the front, three-quarter, side and back" loading="lazy" width="1344" height="756"><figcaption>Turnaround</figcaption></figure>
+   <figure><img src="img/side_richard_expr.jpg" alt="Richard's six expressions" loading="lazy" width="1248" height="832"><figcaption>Happy, excited, surprised / sad, scared, sleepy</figcaption></figure>
+   <figure><img src="img/side_richard_back.jpg" alt="Richard holding his microphone and looking straight at the camera" loading="lazy" width="1024" height="1024"><figcaption>"Back to you." in scene 8</figcaption></figure></div></article>
+  <article class="dog"><header><h3>The three squirrels</h3><p>Siblings in three sizes. The big one has ear tufts, the middle one a curl at the tip of its tail, the little one a bright cream belly.</p></header>
+   <figure style="margin:0 0 12px"><img src="img/side_sq_lineup.jpg" alt="Gumbo standing beside the large, medium and little squirrels for size" loading="lazy" width="1344" height="756"><figcaption>Next to Gumbo for size</figcaption></figure>
+   <div class="grid2"><figure><img src="img/side_sq_large.jpg" alt="Large squirrel turnaround" loading="lazy" width="1344" height="756"><figcaption>Large</figcaption></figure>
+   <figure><img src="img/side_sq_medium.jpg" alt="Medium squirrel turnaround" loading="lazy" width="1344" height="756"><figcaption>Medium</figcaption></figure>
+   <figure><img src="img/side_sq_little.jpg" alt="Little squirrel turnaround" loading="lazy" width="1344" height="756"><figcaption>Little squirrel</figcaption></figure>
+   <figure><img src="img/side_sq_little_expr.jpg" alt="Little squirrel's six expressions" loading="lazy" width="1248" height="832"><figcaption>Little squirrel: happy, excited, surprised / sad, scared, sleepy</figcaption></figure></div></article>
+  <article class="dog"><header><h3>Mommy</h3><p>Only her hands and coral sweater sleeves for now, the way the camera stays at dog height</p></header>
+   <div class="grid3"><figure><img src="img/side_mommy_leash.jpg" alt="Mommy's hand holding Gumbo's blue leash" loading="lazy" width="1024" height="1024"><figcaption>The leash</figcaption></figure>
+   <figure><img src="img/side_mommy_crown.jpg" alt="Mommy's hands placing a bubble crown on Gumbo" loading="lazy" width="1024" height="1024"><figcaption>The bubble crown, scene 10</figcaption></figure>
+   <figure><img src="img/side_mommy_wave.jpg" alt="Mommy's hand waving" loading="lazy" width="1024" height="1024"><figcaption>Waving</figcaption></figure></div></article>
+  <article class="dog"><header><h3>The toys and props</h3><p>Every object your script names, plus Gumbo in his three hats. The mayor hat is only a hat, with no badge.</p></header>
+   <div class="grid2"><figure><img src="img/side_props.jpg" alt="Sheet of eleven props: red ball, yellow duck, blue rope, purple teddy, mayor hat, leaf detective hat, magnifying glass, microphone, Acorn-y, leash and bubble crown" loading="lazy" width="1600" height="1270"><figcaption>All 11 props</figcaption></figure>
+   <figure><img src="img/side_hats.jpg" alt="Gumbo wearing the dream mayor hat, the leaf detective hat and the bubble crown" loading="lazy" width="1600" height="745"><figcaption>Gumbo stays on model in every hat</figcaption></figure></div></article>
+  <article class="dog"><header><h3>The places</h3><p>Gumbo's room in morning and evening light, the squirrels' clubhouse, and bath time</p></header>
+   <div class="grid2"><figure><img src="img/side_set_sunrise.jpg" alt="Gumbo's bedroom with a round window over Central Park at sunrise" loading="lazy" width="1344" height="756"><figcaption>Gumbo's window, sunrise (scene 1)</figcaption></figure>
+   <figure><img src="img/side_set_sunset.jpg" alt="The same bedroom at sunset" loading="lazy" width="1344" height="756"><figcaption>Gumbo's window, sunset (scene 10)</figcaption></figure>
+   <figure><img src="img/side_set_clubhouse.jpg" alt="A clubhouse of leaves and sticks behind an oak tree, with the red ball, blue rope swing and purple teddy" loading="lazy" width="1344" height="756"><figcaption>The secret squirrel clubhouse (scene 8)</figcaption></figure>
+   <figure><img src="img/side_set_bath.jpg" alt="A bathroom with a clawfoot tub full of bubbles" loading="lazy" width="1344" height="756"><figcaption>Bath time (scene 10)</figcaption></figure></div></article>
+ </div>
+</section>
+
+<section class="band green" id="test">
+ <div class="wrap">
+  <h2>The first test stills hold Gumbo and Simba on model</h2>
+  <p>We trained a small add-on for the image model on each dog's sheets so it knows exactly what that dog looks like. Gumbo, Simba, Boogie and Einstein are done. The other eight are training now, one at a time.</p>
+  <div class="two">
+   <div>
+    <h3>What's right</h3>
+    <ul class="ok">
+     <li>Gumbo keeps his shaggy black coat, the one rust patch on his forehead, tan paws, white chest, amber eyes and blue cloud collar.</li>
+     <li>Simba's front stills read SIMBA cleanly on his bone tag, with the black paw.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What we'll fix</h3>
+    <ul class="fix">
+     <li>Tag lettering garbles at an angle. We'll add the tags and the real Manhattan skyline in at the end instead of asking the model to draw them.</li>
+    </ul>
+   </div>
+  </div>
+  <figure style="margin:22px 0 0"><img src="img/gumbo_test.jpg" alt="Gumbo's model sheet beside three test stills made with the trained add-on" loading="lazy"><figcaption>Gumbo: your model sheet, then three test stills.</figcaption></figure>
+  <figure style="margin:22px 0 0"><img src="img/simba_test.jpg" alt="Simba test stills: one without the add-on, then three with it" loading="lazy"><figcaption>Simba: far left is the model without his add-on, a different dog entirely. The other three use it.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="answers">
+ <div class="wrap">
+  <h2>Your approvals and 9 questions</h2>
+  <p>Fill in what you can, in any order. Everything you type here is sent to us a few seconds after you stop, and we read it from there. You can come back and change an answer any time.</p>
+  <div id="appr"></div>
+  <div id="qs"></div>
+  <p id="saved" role="status" aria-live="polite" style="font-weight:800;color:var(--park)">Nothing typed yet.</p>
+  <div class="ctrl"><button id="copy" type="button">Copy my answers too</button><span id="copied" role="status" aria-live="polite"></span></div>
+  <textarea id="out" readonly aria-label="Your answers as text" style="display:none;min-height:200px"></textarea>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Central Bark review pack, 16 Dec 2026. Every image here was drawn from your locked model sheets and tiles.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dogs=[
+['gumbo','Gumbo','Shaggy black coat, one rust forehead patch, tan paws, blue cloud collar'],
+['simba','Simba','Chocolate curls, curly beard, red lightning collar, SIMBA bone tag'],
+['boogie','Boogie','Backwards orange cap, varsity jacket, gold chain'],
+['einstein','Einstein','Round glasses, lab coat, green atom bow tie'],
+['ollie','Ollie','Golden-apricot curls, yellow studded collar'],
+['spartan','Spartan','Snowy forehead, blue Greek-key collar, evil-eye charm'],
+['drama','Drama','Purple topknot, heart tiara, heart sunglasses, pink puffs'],
+['pepper','Pepper','Pink bow, tutu and four ballet shoes'],
+['ruthie','Ruthie','Pink headphones, paw harness, wristbands'],
+['kloud','Kloud','Fluffy white coat, blue cloud bandana'],
+['luca','Luca','Star-patch sneakers on all four paws, orange collar'],
+['rocco','Rocco','Spiky crown tuft, black wayfarers, gold-star collar']];
+document.getElementById('dogs').innerHTML=dogs.map(([k,n,d])=>`<article class="dog"><header><h3>${esc(n)}</h3><p>${esc(d)}</p></header><div class="trio">
+<figure><img src="img/${k}_sheet.jpg" alt="${esc(n)} locked model sheet" loading="lazy"><figcaption>Your model sheet</figcaption></figure>
+<figure><img src="img/${k}_turn.jpg" alt="${esc(n)} turnaround: front, three-quarter, side and back" loading="lazy"><figcaption>New turnaround</figcaption></figure>
+<figure><img src="img/${k}_expr.jpg" alt="${esc(n)} six expressions" loading="lazy"><figcaption>Happy, sad, surprised / angry, scared, sleepy</figcaption></figure></div></article>`).join('');
+
+const songs=[['Little Paws and Great Big Hearts','1:43 opening theme, scene 1',103],['Gum-Gum-Gumbo: Littlest Legend','2:05 Gumbo heads for the park, scene 2',125],['Woof-a Wiggle!','1:10 dance-along, scene 6',70],['Different Paws, One Park','1:30 finale, first recording, scene 9',90]];
+document.getElementById('songs').innerHTML=songs.map(([t,l,s])=>`<div class="song"><span>${esc(t)}</span><span class="bar" style="width:max(9em,${s/125*100}%)">${esc(l)}</span></div>`).join('');
+
+const scenes=[
+['Good Morning, Mr. Mayor!','0:00','Gumbo oversleeps, Hudson and Richard count squirrels, and he runs back for his red ball.'],
+['Here Comes the Mayor!','3:00','Gumbo waves at taxis on Central Park South and sings his way to Dog Hill.'],
+['The Biggest Playdate Ever','5:30','Everyone shows off their quirks, the toys go in one pile, and a fluffy tail sneaks off with them.'],
+['Oh No! The Toys Are Gone!','9:00','Drama loses her teddy, Hudson spots a butterfly, and Gumbo asks the children to help.'],
+['The Silly Little Detectives','11:30','Tiny paw prints, a feather, acorns and a mysterious SQUEAK.'],
+['Woof-a Wiggle!','15:00','Ruthie runs a wiggle-and-freeze dance, and the yellow duck pops up.'],
+['Follow That Fluffy Tail!','17:30','An upside-down Hudson, a puddle splash, counting to five and three squirrels.'],
+['The Secret Squirrel Clubhouse','21:00','The toys turn up as a clubhouse. The squirrels say sorry and learn to ask, please.'],
+['The Biggest Playdate Ever, For Real!','25:00','Dogs and squirrels play together, then snack time and the finale.'],
+['Goodnight, Mr. Mayor!','28:00','Gumbo hides from bath time, wears a bubble crown and says goodbye.']];
+document.getElementById('scenes').innerHTML=scenes.map(([t,m,d])=>`<li><b>${esc(t)}</b> <span>${esc(m)}</span><br>${esc(d)}</li>`).join('');
+
+const appr=[['cast','The 12 dogs\' turnarounds and expressions'],['side','Hudson, Richard, the squirrels, Mommy, the props and the sets'],['look','The look of the test stills']];
+document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>${esc(t)}</h3><div class="choice" role="radiogroup" aria-label="${esc(t)}">
+<label><input type="radio" name="a_${k}" value="Approved"> Approve</label><label><input type="radio" name="a_${k}" value="Needs changes"> Needs changes</label></div>
+<textarea id="n_${k}" placeholder="Anything to change? Name the dog or panel."></textarea></div>`).join('');
+
+const qs=[
+['Cloud or Kloud?','Your script spells it Cloud. The bible says the name changed to Kloud, and the tag on the model sheet reads KLOUD. Which spelling goes on screen and on the tag?'],
+['Cloud: boy or girl, napper or organiser?','Your script makes Cloud a "he" who loves naps and relaxing. The bible had Kloud as the gentle organiser who loves rules, and says Kloud has had puppies. Is the relaxed boy the character now?'],
+['Baby Hudson','Your script has Hudson as a squeaky baby hawk who gets excited about everything. The bible had a calm, protective Hudson. Is the baby the new Hudson? We drew him as a fluffy baby hawk, just above, for you to approve.'],
+['The three squirrels','Are they the Nut Gang, or new characters? Your script calls the smallest Little squirrel. What should the other two be called, or should all three get names?'],
+['Mommy','We drew only her hands and sleeves, so the camera stays at dog height. Should she ever be seen in full? If so, we will design her for you to approve.'],
+['Age range','Your script says ages 2 to 6. The older bibles say 3 to 7 and 4 to 9. We will pace it for 2 to 6 unless you say otherwise.'],
+['The read-through recording','Your script mentions a 17-minute spoken read-through. Could you send us that file? It would help us time the storyboard.'],
+['Family details and Boogie\'s song','Some family details were marked "to confirm" (Simba, Luca, Pepper, Boogie, and Ollie\'s neighbourhood). Can you confirm them? And will Harlem Raised Me be re-recorded with Boogie\'s name?'],
+['Gumbo\'s photo and Lola','Is a real photo of Gumbo coming, or is the 12-dog grid final? And has Drama permanently replaced Lola?']];
+document.getElementById('qs').innerHTML=qs.map(([t,d],i)=>`<div class="q"><h3>${i+1}. ${esc(t)}</h3><p>${esc(d)}</p><textarea id="q${i}" aria-label="${esc(t)}"></textarea></div>`).join('');
+
+const KEY='cb_review_v3';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScvX5hgBJovxeSOzaEcDBl6t6PM-RS5nzk0H79WXGgMVi4r2w/formResponse';
+const ENTRY='entry.1125014299';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(!saved._rid){saved._rid=Math.random().toString(36).slice(2,8);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+const status=document.getElementById('saved');
+let timer=null,lastSent='';
+const send=()=>{timer=null;const s=text();if(s===lastSent)return;
+ const body=new URLSearchParams();body.append(ENTRY,s);
+ status.textContent='Saving...';
+ fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{lastSent=s;status.textContent='Saved for us at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'})
+  .catch(()=>{status.textContent='Not sent yet: no connection. Your answers are kept in this browser and will send when you type again.'})};
+const queue=()=>{status.textContent='Typing...';clearTimeout(timer);timer=setTimeout(send,3000)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);const s=text();if(s!==lastSent){const b=new URLSearchParams();b.append(ENTRY,s);try{navigator.sendBeacon(FORM,b);lastSent=s}catch(e){}}timer=null}});
+for(const el of document.querySelectorAll('#answers textarea:not(#out),#answers input')){
+ if(el.type==='radio'){if(saved[el.name]===el.value)el.checked=true}else if(saved[el.id])el.value=saved[el.id];
+ const on=()=>{if(el.type==='radio')saved[el.name]=el.value;else saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}queue()};
+ el.addEventListener('input',on);el.addEventListener('change',on);
+}
+if(Object.keys(saved).some(k=>k!=='_rid'))status.textContent='Your earlier answers are filled in below.';
+const text=()=>{let s='Central Bark review answers (reviewer '+saved._rid+')\n\n';
+ for(const [k,t] of appr){const r=document.querySelector(`input[name=a_${k}]:checked`);s+=`${t}: ${r?r.value:'not answered'}\n`;const n=document.getElementById('n_'+k).value.trim();if(n)s+=`  ${n}\n`}
+ s+='\n';qs.forEach(([t],i)=>{s+=`${i+1}. ${t}\n  ${document.getElementById('q'+i).value.trim()||'not answered'}\n`});return s};
+document.getElementById('copy').onclick=async()=>{const s=text(),o=document.getElementById('out'),m=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(s);m.textContent='Copied.'}catch(e){o.style.display='block';o.value=s;o.select();m.textContent='Copy the text below and paste it into a message.'}};
+}
+</script>
+</body>
+</html>
