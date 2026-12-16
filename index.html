@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central Bark review pack</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A review pack for a children's cartoon about twelve dogs in Central Park. It shows each dog's turnaround and expression sheet, the ten scenes and four songs of Episode 1 "Who Took the Toys?", its new side characters, props and sets, the first test stills, and a short form of approvals and open questions with a button to copy the answers. Bright park colours with rounded cartoon lettering.">
+<meta name="claude:search" content="A review pack for a children's cartoon about twelve dogs in Central Park. It shows each dog's turnaround and expression sheet, the ten scenes and four songs of Episode 1 "Who Took the Toys?", its new side characters, props and sets, the first test stills, and a short form of approvals and open questions with a button to submit the answers. Bright park colours with rounded cartoon lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ footer{color:var(--soft);font-size:14px}
    <ul class="asks">
     <li><b>1.</b> Look over the 12 dogs and say if any face, marking or outfit is off.</li>
     <li><b>2.</b> Check we have your Episode 1 right, then look over Hudson, Richard, the squirrels, the props and the sets.</li>
-    <li><b>3.</b> Answer the 9 questions at the bottom. Your answers reach us as you type, so there is nothing to send.</li>
+    <li><b>3.</b> Answer the 9 questions at the bottom and press Submit my answers.</li>
    </ul>
   </div>
   <figure style="margin:0"><img src="img/gumbo_turn.jpg" alt="Gumbo from the front, three-quarter, side and back" width="1344" height="756"><figcaption>Gumbo, the mayor himself, from every side.</figcaption></figure>
@@ -179,12 +179,11 @@ footer{color:var(--soft);font-size:14px}
 <section class="band" id="answers">
  <div class="wrap">
   <h2>Your approvals and 9 questions</h2>
-  <p>Fill in what you can, in any order. Everything you type here is sent to us a few seconds after you stop, and we read it from there. You can come back and change an answer any time.</p>
+  <p>Fill in what you can, in any order. When you are done, press Submit my answers and they come straight to us. We also keep what you type as you go, so nothing is lost if you close the page. You can come back, change an answer and submit again any time.</p>
   <div id="appr"></div>
   <div id="qs"></div>
   <p id="saved" role="status" aria-live="polite" style="font-weight:800;color:var(--park)">Nothing typed yet.</p>
-  <div class="ctrl"><button id="copy" type="button">Copy my answers too</button><span id="copied" role="status" aria-live="polite"></span></div>
-  <textarea id="out" readonly aria-label="Your answers as text" style="display:none;min-height:200px"></textarea>
+  <div class="ctrl"><button class="main" id="submit" type="button">Submit my answers</button></div>
  </div>
 </section>
 
@@ -251,13 +250,13 @@ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 if(!saved._rid){saved._rid=Math.random().toString(36).slice(2,8);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
 const status=document.getElementById('saved');
 let timer=null,lastSent='';
-const send=()=>{timer=null;const s=text();if(s===lastSent)return;
- const body=new URLSearchParams();body.append(ENTRY,s);
- status.textContent='Saving...';
- fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{lastSent=s;status.textContent='Saved for us at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'})
-  .catch(()=>{status.textContent='Not sent yet: no connection. Your answers are kept in this browser and will send when you type again.'})};
+const send=(force)=>{timer=null;const s=text();if(s===lastSent&&!force)return;
+ const body=new URLSearchParams();body.append(ENTRY,(force?'SUBMITTED\n':'Draft, saved as she typed\n')+s);
+ status.textContent=force?'Sending...':'Saving...';
+ return fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{lastSent=s;status.textContent=(force?'Thank you! Your answers were sent at ':'Saved as you go at ')+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'})
+  .catch(()=>{status.textContent='Not sent: no connection. Your answers are kept in this browser. Please press Submit again when you are back online.'})};
 const queue=()=>{status.textContent='Typing...';clearTimeout(timer);timer=setTimeout(send,3000)};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);const s=text();if(s!==lastSent){const b=new URLSearchParams();b.append(ENTRY,s);try{navigator.sendBeacon(FORM,b);lastSent=s}catch(e){}}timer=null}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);const s=text();if(s!==lastSent){const b=new URLSearchParams();b.append(ENTRY,'Draft, saved as she typed\n'+s);try{navigator.sendBeacon(FORM,b);lastSent=s}catch(e){}}timer=null}});
 for(const el of document.querySelectorAll('#answers textarea:not(#out),#answers input')){
  if(el.type==='radio'){if(saved[el.name]===el.value)el.checked=true}else if(saved[el.id])el.value=saved[el.id];
  const on=()=>{if(el.type==='radio')saved[el.name]=el.value;else saved[el.id]=el.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}queue()};
@@ -267,8 +266,7 @@ if(Object.keys(saved).some(k=>k!=='_rid'))status.textContent='Your earlier answe
 const text=()=>{let s='Central Bark review answers (reviewer '+saved._rid+')\n\n';
  for(const [k,t] of appr){const r=document.querySelector(`input[name=a_${k}]:checked`);s+=`${t}: ${r?r.value:'not answered'}\n`;const n=document.getElementById('n_'+k).value.trim();if(n)s+=`  ${n}\n`}
  s+='\n';qs.forEach(([t],i)=>{s+=`${i+1}. ${t}\n  ${document.getElementById('q'+i).value.trim()||'not answered'}\n`});return s};
-document.getElementById('copy').onclick=async()=>{const s=text(),o=document.getElementById('out'),m=document.getElementById('copied');
- try{await navigator.clipboard.writeText(s);m.textContent='Copied.'}catch(e){o.style.display='block';o.value=s;o.select();m.textContent='Copy the text below and paste it into a message.'}};
+document.getElementById('submit').onclick=()=>{clearTimeout(timer);status.textContent='Sending...';send(true)};
 }
 </script>
 </body>
