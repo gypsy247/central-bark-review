@@ -68,6 +68,10 @@ textarea{width:100%;min-height:70px;font:16px Nunito,sans-serif;padding:10px;bor
 .choice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .choice label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;cursor:pointer}
 .choice input{width:18px;height:18px}
+.pick{display:grid;gap:8px;margin-bottom:8px}
+.pick label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;font-size:15px;line-height:1.45}
+.pick input{width:18px;height:18px;margin-top:3px;flex:none}
+.pick b{display:block;font-size:16px}
 #copied{font-weight:800;color:var(--park)}
 footer{color:var(--soft);font-size:14px}
 @media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trio figure:nth-child(2){grid-column:1/-1;order:-1}.song{grid-template-columns:minmax(0,1fr)}}
@@ -84,7 +88,8 @@ footer{color:var(--soft);font-size:14px}
    <ul class="asks">
     <li><b>1.</b> Page through the new storyboard of your Episode 1.</li>
     <li><b>2.</b> Tell us what to change on Hudson, Richard, the squirrels, the props, the sets and the test stills.</li>
-    <li><b>3.</b> Answer the 5 follow-up questions at the bottom and press Submit my answers.</li>
+    <li><b>3.</b> Pick who takes the toys now that the squirrels have moved to a later episode.</li>
+    <li><b>4.</b> Answer the 5 follow-up questions at the bottom and press Submit my answers.</li>
    </ul>
   </div>
   <figure style="margin:0"><img src="img/gumbo_turn.jpg" alt="Gumbo from the front, three-quarter, side and back" width="1344" height="756"><figcaption>Gumbo, the mayor himself, from every side.</figcaption></figure>
@@ -106,6 +111,7 @@ footer{color:var(--soft);font-size:14px}
  <div class="wrap">
   <h2>Episode 1 is your script, "Who Took the Toys?"</h2>
   <p>We have dropped our draft and are building from yours, word for word. Gumbo wakes up late for his park, the gang piles every toy together for the biggest playdate ever, and the toys vanish behind a tiny fluffy tail. The detectives follow it to three squirrels who built a clubhouse out of the toys because they had none of their own. Gumbo says everybody can play, and everyone learns to ask first.</p>
+  <p class="note">Change coming: the squirrels are moving to a later episode. The storyboard panels that show them (9 of the 34) will be redrawn once you pick who takes the toys instead, in Your answers below.</p>
   <div class="facts">
    <div><b>10</b>scenes</div>
    <div><b>30</b>minutes</div>
@@ -187,7 +193,7 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band" id="answers">
  <div class="wrap">
-  <h2>Round 2: what to change, and 5 follow-up questions</h2>
+  <h2>Round 2: what to change, who takes the toys, and 5 follow-up questions</h2>
   <div class="q"><h3>What we heard from you</h3><ul class="ok">
    <li>The 12 dogs are approved.</li>
    <li>Cloud is spelled Cloud, and he's a boy. Baby Hudson is a boy too.</li>
@@ -200,6 +206,7 @@ footer{color:var(--soft);font-size:14px}
   </ul></div>
   <p>You marked the side characters and the test stills "needs changes". Please tell us what to change in the boxes below; even a few words help. Fill in what you can, in any order. When you are done, press Submit my answers and they come straight to us. We also keep what you type as you go, so nothing is lost if you close the page. You can come back, change an answer and submit again any time.</p>
   <div id="appr"></div>
+  <div id="culprit"></div>
   <div id="qs"></div>
   <p id="saved" role="status" aria-live="polite" style="font-weight:800;color:var(--park)">Nothing typed yet.</p>
   <div class="ctrl"><button class="main" id="submit" type="button">Submit my answers</button></div>
@@ -252,6 +259,12 @@ document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>
 <label><input type="radio" name="a_${k}" value="Approved"> Approve</label><label><input type="radio" name="a_${k}" value="Needs changes"> Needs changes</label></div>
 <textarea id="n_${k}" placeholder="What should change? Name the character, prop, set or panel."></textarea></div>`).join('');
 
+const cul=[['A','A new puppy in the park','Our favourite. A shy puppy who just moved to the neighbourhood has no friends and no toys, so it borrows everyone\'s toys to build a hideout. The fluffy tail, the tiny paw prints and "Can I play with your ball, please?" all stay as you wrote them, and the ending is about making a new friend as well as asking first. We\'d design the puppy for your approval. Is this Bobby?'],
+['B','A little bunny','The fluffy tail and paw prints still fit, the clubhouse becomes a burrow, and the acorn trail becomes nibbled carrot tops. The fewest changes to your script, but it\'s another small park animal, a bit like the squirrels.'],
+['C','Baby Hudson building a cosy nest','The baby hawk takes the toys to make his nest comfy. Nobody new to design, but Hudson helps look for the toys all through the story, so his scenes and the clues (feathers instead of a tail, bird tracks instead of paw prints) would change the most.'],
+['D','Your own idea','Tell us who you picture taking the toys, and we\'ll work it out with you.']];
+document.getElementById('culprit').innerHTML=`<div class="q"><h3>Who takes the toys in Episode 1?</h3><p>The squirrels are moving to a later episode, so someone else needs to take the toys. Whoever it is still says sorry and learns to ask first. Pick one, and add any thoughts below.</p><div class="pick" role="radiogroup" aria-label="Who takes the toys in Episode 1?">${cul.map(([k,t,d])=>`<label><input type="radio" name="culprit" value="${k}. ${esc(t)}"><span><b>${k}. ${esc(t)}</b>${esc(d)}</span></label>`).join('')}</div><textarea id="n_culprit" aria-label="Thoughts on who takes the toys" placeholder="Any thoughts? For D, tell us your idea here."></textarea></div>`;
+
 const qs=[
 ['Cloud\'s tag','Cloud\'s tag on your model sheet reads KLOUD. Should we change it to CLOUD on screen? We won\'t touch your sheet without your yes.'],
 ['Cloud\'s personality','Your script has Cloud loving naps and relaxing. The bible had him as the gentle organiser who loves rules. Which one is he?'],
@@ -282,6 +295,7 @@ for(const el of document.querySelectorAll('#answers textarea:not(#out),#answers 
 if(Object.keys(saved).some(k=>k!=='_rid'))status.textContent='Your earlier answers are filled in below.';
 const text=()=>{let s='Central Bark review answers, round 2 (reviewer '+saved._rid+')\n\n';
  for(const [k,t] of appr){const r=document.querySelector(`input[name=a_${k}]:checked`);s+=`${t}: ${r?r.value:'not answered'}\n`;const n=document.getElementById('n_'+k).value.trim();if(n)s+=`  ${n}\n`}
+ {const r=document.querySelector('input[name=culprit]:checked');s+=`\nWho takes the toys: ${r?r.value:'not answered'}\n`;const n=document.getElementById('n_culprit').value.trim();if(n)s+=`  ${n}\n`}
  s+='\n';qs.forEach(([t],i)=>{s+=`${i+1}. ${t}\n  ${document.getElementById('q'+i).value.trim()||'not answered'}\n`});return s};
 document.getElementById('submit').onclick=()=>{clearTimeout(timer);status.textContent='Sending...';send(true)};
 }
