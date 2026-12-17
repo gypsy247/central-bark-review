@@ -84,7 +84,7 @@ footer{color:var(--soft);font-size:14px}
    <ul class="asks">
     <li><b>1.</b> Page through the new storyboard of your Episode 1.</li>
     <li><b>2.</b> Tell us what to change on Hudson, Richard, the squirrels, the props, the sets and the test stills.</li>
-    <li><b>3.</b> Answer the 6 follow-up questions at the bottom and press Submit my answers.</li>
+    <li><b>3.</b> Answer the 5 follow-up questions at the bottom and press Submit my answers.</li>
    </ul>
   </div>
   <figure style="margin:0"><img src="img/gumbo_turn.jpg" alt="Gumbo from the front, three-quarter, side and back" width="1344" height="756"><figcaption>Gumbo, the mayor himself, from every side.</figcaption></figure>
@@ -187,7 +187,7 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band" id="answers">
  <div class="wrap">
-  <h2>Round 2: what to change, and 6 follow-up questions</h2>
+  <h2>Round 2: what to change, and 5 follow-up questions</h2>
   <div class="q"><h3>What we heard from you</h3><ul class="ok">
    <li>The 12 dogs are approved.</li>
    <li>Cloud is spelled Cloud, and he's a boy. Baby Hudson is a boy too.</li>
@@ -195,7 +195,8 @@ footer{color:var(--soft);font-size:14px}
    <li>The show is for ages 3 to 7.</li>
    <li>Drama has replaced Lola for good, and the Gumbo we have is the real Gumbo.</li>
    <li>Boogie's song is already re-recorded with his name.</li>
-   <li>You want to work on the story together. We'd love that, so question 5 asks how.</li>
+   <li>The squirrels stay unnamed in Episode 1, just as in your script. They'll get a group name, like a squirrel pack, when they come back later.</li>
+   <li>You want to work on the story together. We'd love that, so question 4 asks how.</li>
   </ul></div>
   <p>You marked the side characters and the test stills "needs changes". Please tell us what to change in the boxes below; even a few words help. Fill in what you can, in any order. When you are done, press Submit my answers and they come straight to us. We also keep what you type as you go, so nothing is lost if you close the page. You can come back, change an answer and submit again any time.</p>
   <div id="appr"></div>
@@ -205,7 +206,7 @@ footer{color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<footer class="band"><div class="wrap">Central Bark review pack, updated 17 Dec 2026. Every image here was drawn from your locked model sheets and tiles.</div></footer>
+<footer class="band"><div class="wrap">Central Bark review pack, updated 18 Dec 2026. Every image here was drawn from your locked model sheets and tiles.</div></footer>
 
 <script>
 {
@@ -252,7 +253,6 @@ document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>
 <textarea id="n_${k}" placeholder="What should change? Name the character, prop, set or panel."></textarea></div>`).join('');
 
 const qs=[
-['The squirrels\' names','You wrote "Zig zag zoom". Are the three squirrels called Zig, Zag and Zoom? If so, which is the big one with ear tufts, the middle one with the curly tail, and the little one?'],
 ['Cloud\'s tag','Cloud\'s tag on your model sheet reads KLOUD. Should we change it to CLOUD on screen? We won\'t touch your sheet without your yes.'],
 ['Cloud\'s personality','Your script has Cloud loving naps and relaxing. The bible had him as the gentle organiser who loves rules. Which one is he?'],
 ['Baby Hudson','Does the baby hawk replace the calm, protective Hudson from the bible, or are they two different birds?'],
@@ -260,7 +260,7 @@ const qs=[
 ['Family details','Some family details are still marked "to confirm": Simba, Luca, Pepper, and Ollie\'s neighbourhood. Can you check them, or tell us where to find them?']];
 document.getElementById('qs').innerHTML=qs.map(([t,d],i)=>`<div class="q"><h3>${i+1}. ${esc(t)}</h3><p>${esc(d)}</p><textarea id="q${i}" aria-label="${esc(t)}"></textarea></div>`).join('');
 
-const KEY='cb_review_v4';
+const KEY='cb_review_v5';
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScvX5hgBJovxeSOzaEcDBl6t6PM-RS5nzk0H79WXGgMVi4r2w/formResponse';
 const ENTRY='entry.1125014299';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
