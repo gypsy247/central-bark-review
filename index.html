@@ -80,11 +80,11 @@ footer{color:var(--soft);font-size:14px}
  <div class="wrap">
   <div>
    <h1>Central Bark is ready for your review</h1>
-   <p class="lede">The whole cast has new turnaround and expression sheets drawn from your locked model sheets, and the first test stills are in. Episode 1 is now your script, "Who Took the Toys?", storyboarded scene by scene, and everyone else in it has been drawn in the same style. Nothing goes further until you say yes.</p>
+   <p class="lede">Thank you for your answers! All 12 dogs are approved, Cloud is a boy, Mommy stays off camera, and we'll pace the show for ages 3 to 7. Your whole Episode 1 is now storyboarded, scene by scene. We have a few follow-up questions so we fix exactly what you want. Nothing goes further until you say yes.</p>
    <ul class="asks">
-    <li><b>1.</b> Look over the 12 dogs and say if any face, marking or outfit is off.</li>
-    <li><b>2.</b> Check we have your Episode 1 right, page through the storyboard, then look over Hudson, Richard, the squirrels, the props and the sets.</li>
-    <li><b>3.</b> Answer the 9 questions at the bottom and press Submit my answers.</li>
+    <li><b>1.</b> Page through the new storyboard of your Episode 1.</li>
+    <li><b>2.</b> Tell us what to change on Hudson, Richard, the squirrels, the props, the sets and the test stills.</li>
+    <li><b>3.</b> Answer the 6 follow-up questions at the bottom and press Submit my answers.</li>
    </ul>
   </div>
   <figure style="margin:0"><img src="img/gumbo_turn.jpg" alt="Gumbo from the front, three-quarter, side and back" width="1344" height="756"><figcaption>Gumbo, the mayor himself, from every side.</figcaption></figure>
@@ -187,8 +187,17 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band" id="answers">
  <div class="wrap">
-  <h2>Your approvals and 9 questions</h2>
-  <p>Fill in what you can, in any order. When you are done, press Submit my answers and they come straight to us. We also keep what you type as you go, so nothing is lost if you close the page. You can come back, change an answer and submit again any time.</p>
+  <h2>Round 2: what to change, and 6 follow-up questions</h2>
+  <div class="q"><h3>What we heard from you</h3><ul class="ok">
+   <li>The 12 dogs are approved.</li>
+   <li>Cloud is spelled Cloud, and he's a boy. Baby Hudson is a boy too.</li>
+   <li>Mommy is never shown in full, only her hands and sleeves.</li>
+   <li>The show is for ages 3 to 7.</li>
+   <li>Drama has replaced Lola for good, and the Gumbo we have is the real Gumbo.</li>
+   <li>Boogie's song is already re-recorded with his name.</li>
+   <li>You want to work on the story together. We'd love that, so question 5 asks how.</li>
+  </ul></div>
+  <p>You marked the side characters and the test stills "needs changes". Please tell us what to change in the boxes below; even a few words help. Fill in what you can, in any order. When you are done, press Submit my answers and they come straight to us. We also keep what you type as you go, so nothing is lost if you close the page. You can come back, change an answer and submit again any time.</p>
   <div id="appr"></div>
   <div id="qs"></div>
   <p id="saved" role="status" aria-live="polite" style="font-weight:800;color:var(--park)">Nothing typed yet.</p>
@@ -211,7 +220,7 @@ const dogs=[
 ['drama','Drama','Purple topknot, heart tiara, heart sunglasses, pink puffs'],
 ['pepper','Pepper','Pink bow, tutu and four ballet shoes'],
 ['ruthie','Ruthie','Pink headphones, paw harness, wristbands'],
-['kloud','Kloud','Fluffy white coat, blue cloud bandana'],
+['kloud','Cloud','Fluffy white coat, blue cloud bandana'],
 ['luca','Luca','Star-patch sneakers on all four paws, orange collar'],
 ['rocco','Rocco','Spiky crown tuft, black wayfarers, gold-star collar']];
 document.getElementById('dogs').innerHTML=dogs.map(([k,n,d])=>`<article class="dog"><header><h3>${esc(n)}</h3><p>${esc(d)}</p></header><div class="trio">
@@ -237,24 +246,21 @@ document.getElementById('scenes').innerHTML=scenes.map(([t,m,d])=>`<li><b>${esc(
 const bh=[1302,1302,1302,1282,1282,1302,1302,1322,1302,1322];
 document.getElementById('boards').innerHTML=scenes.map(([t,m],i)=>{const n=String(i+1).padStart(2,'0');return `<figure style="margin:0 0 22px"><img src="img/board_${n}.jpg" alt="Scene ${i+1} storyboard page: ${esc(t)}" loading="lazy" width="1600" height="${bh[i]}"><figcaption>Scene ${i+1}: ${esc(t)} (from ${esc(m)})</figcaption></figure>`}).join('');
 
-const appr=[['cast','The 12 dogs\' turnarounds and expressions'],['side','Hudson, Richard, the squirrels, Mommy, the props and the sets'],['look','The look of the test stills'],['board','The Episode 1 storyboard (34 stills)']];
+const appr=[['side','Hudson, Richard, the squirrels, the props and the sets'],['look','The look of the test stills'],['board','The Episode 1 storyboard (34 stills)']];
 document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>${esc(t)}</h3><div class="choice" role="radiogroup" aria-label="${esc(t)}">
 <label><input type="radio" name="a_${k}" value="Approved"> Approve</label><label><input type="radio" name="a_${k}" value="Needs changes"> Needs changes</label></div>
-<textarea id="n_${k}" placeholder="Anything to change? Name the dog or panel."></textarea></div>`).join('');
+<textarea id="n_${k}" placeholder="What should change? Name the character, prop, set or panel."></textarea></div>`).join('');
 
 const qs=[
-['Cloud or Kloud?','Your script spells it Cloud. The bible says the name changed to Kloud, and the tag on the model sheet reads KLOUD. Which spelling goes on screen and on the tag?'],
-['Cloud: boy or girl, napper or organiser?','Your script makes Cloud a "he" who loves naps and relaxing. The bible had Kloud as the gentle organiser who loves rules, and says Kloud has had puppies. Is the relaxed boy the character now?'],
-['Baby Hudson','Your script has Hudson as a squeaky baby hawk who gets excited about everything. The bible had a calm, protective Hudson. Is the baby the new Hudson? We drew him as a fluffy baby hawk, just above, for you to approve.'],
-['The three squirrels','Are they the Nut Gang, or new characters? Your script calls the smallest Little squirrel. What should the other two be called, or should all three get names?'],
-['Mommy','We drew only her hands and sleeves, so the camera stays at dog height. Should she ever be seen in full? If so, we will design her for you to approve.'],
-['Age range','Your script says ages 2 to 6. The older bibles say 3 to 7 and 4 to 9. We will pace it for 2 to 6 unless you say otherwise.'],
-['The read-through recording','Your script mentions a 17-minute spoken read-through. Could you send us that file? It would help us time the storyboard.'],
-['Family details and Boogie\'s song','Some family details were marked "to confirm" (Simba, Luca, Pepper, Boogie, and Ollie\'s neighbourhood). Can you confirm them? And will Harlem Raised Me be re-recorded with Boogie\'s name?'],
-['Gumbo\'s photo and Lola','Is a real photo of Gumbo coming, or is the 12-dog grid final? And has Drama permanently replaced Lola?']];
+['The squirrels\' names','You wrote "Zig zag zoom". Are the three squirrels called Zig, Zag and Zoom? If so, which is the big one with ear tufts, the middle one with the curly tail, and the little one?'],
+['Cloud\'s tag','Cloud\'s tag on your model sheet reads KLOUD. Should we change it to CLOUD on screen? We won\'t touch your sheet without your yes.'],
+['Cloud\'s personality','Your script has Cloud loving naps and relaxing. The bible had him as the gentle organiser who loves rules. Which one is he?'],
+['Baby Hudson','Does the baby hawk replace the calm, protective Hudson from the bible, or are they two different birds?'],
+['Working on the story together','How would you like to do it: a video call, a voice note, or notes written on the script? And which parts of the story do you want to change? Until then we\'ll keep the storyboard as it is and won\'t start animating.'],
+['Family details','Some family details are still marked "to confirm": Simba, Luca, Pepper, and Ollie\'s neighbourhood. Can you check them, or tell us where to find them?']];
 document.getElementById('qs').innerHTML=qs.map(([t,d],i)=>`<div class="q"><h3>${i+1}. ${esc(t)}</h3><p>${esc(d)}</p><textarea id="q${i}" aria-label="${esc(t)}"></textarea></div>`).join('');
 
-const KEY='cb_review_v3';
+const KEY='cb_review_v4';
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScvX5hgBJovxeSOzaEcDBl6t6PM-RS5nzk0H79WXGgMVi4r2w/formResponse';
 const ENTRY='entry.1125014299';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -274,7 +280,7 @@ for(const el of document.querySelectorAll('#answers textarea:not(#out),#answers 
  el.addEventListener('input',on);el.addEventListener('change',on);
 }
 if(Object.keys(saved).some(k=>k!=='_rid'))status.textContent='Your earlier answers are filled in below.';
-const text=()=>{let s='Central Bark review answers (reviewer '+saved._rid+')\n\n';
+const text=()=>{let s='Central Bark review answers, round 2 (reviewer '+saved._rid+')\n\n';
  for(const [k,t] of appr){const r=document.querySelector(`input[name=a_${k}]:checked`);s+=`${t}: ${r?r.value:'not answered'}\n`;const n=document.getElementById('n_'+k).value.trim();if(n)s+=`  ${n}\n`}
  s+='\n';qs.forEach(([t],i)=>{s+=`${i+1}. ${t}\n  ${document.getElementById('q'+i).value.trim()||'not answered'}\n`});return s};
 document.getElementById('submit').onclick=()=>{clearTimeout(timer);status.textContent='Sending...';send(true)};
