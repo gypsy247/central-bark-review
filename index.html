@@ -80,10 +80,10 @@ footer{color:var(--soft);font-size:14px}
  <div class="wrap">
   <div>
    <h1>Central Bark is ready for your review</h1>
-   <p class="lede">The whole cast has new turnaround and expression sheets drawn from your locked model sheets, and the first test stills are in. Episode 1 is now your script, "Who Took the Toys?", and everyone else in it has been drawn in the same style. Nothing goes further until you say yes.</p>
+   <p class="lede">The whole cast has new turnaround and expression sheets drawn from your locked model sheets, and the first test stills are in. Episode 1 is now your script, "Who Took the Toys?", storyboarded scene by scene, and everyone else in it has been drawn in the same style. Nothing goes further until you say yes.</p>
    <ul class="asks">
     <li><b>1.</b> Look over the 12 dogs and say if any face, marking or outfit is off.</li>
-    <li><b>2.</b> Check we have your Episode 1 right, then look over Hudson, Richard, the squirrels, the props and the sets.</li>
+    <li><b>2.</b> Check we have your Episode 1 right, page through the storyboard, then look over Hudson, Richard, the squirrels, the props and the sets.</li>
     <li><b>3.</b> Answer the 9 questions at the bottom and press Submit my answers.</li>
    </ul>
   </div>
@@ -91,7 +91,7 @@ footer{color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<nav class="scroll" aria-label="Sections"><a href="#cast">The cast</a><a href="#episode">Episode 1</a><a href="#sidecast">Everyone else</a><a href="#test">Test stills</a><a href="#answers">Your answers</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#cast">The cast</a><a href="#episode">Episode 1</a><a href="#storyboard">Storyboard</a><a href="#sidecast">Everyone else</a><a href="#test">Test stills</a><a href="#answers">Your answers</a></nav>
 
 <section class="band" id="cast">
  <div class="wrap">
@@ -116,7 +116,16 @@ footer{color:var(--soft);font-size:14px}
   <div class="songs" id="songs"></div>
   <h3>The ten scenes</h3>
   <ol class="scenes" id="scenes"></ol>
-  <p class="note">Next we storyboard your script, scene by scene. You'll see those stills before anything is animated.</p>
+  <p class="note">The storyboard of your script is ready, scene by scene, just below. Nothing gets animated until you approve it.</p>
+ </div>
+</section>
+
+<section class="band" id="storyboard">
+ <div class="wrap">
+  <h2>Your Episode 1 storyboard, all 10 scenes</h2>
+  <p>Thirty-four stills tell the whole episode in order. Under each one is what happens and the line from your script, word for word. The orange "Children's Moment" labels mark where Gumbo stops and talks to the children at home.</p>
+  <p class="note">Three small things we noticed and can redraw if they bother you: in scene 3, Gumbo is far away and his collar looks grey-blue; in scene 2, his reflection doesn't quite copy his pose; in scene 6, Ollie's cheeks don't look full of food while he chews.</p>
+  <div id="boards"></div>
  </div>
 </section>
 
@@ -155,7 +164,7 @@ footer{color:var(--soft);font-size:14px}
 <section class="band green" id="test">
  <div class="wrap">
   <h2>The first test stills hold Gumbo and Simba on model</h2>
-  <p>We trained a small add-on for the image model on each dog's sheets so it knows exactly what that dog looks like. Gumbo, Simba, Boogie and Einstein are done. The other eight are training now, one at a time.</p>
+  <p>We trained a small add-on for the image model on each dog's sheets so it knows exactly what that dog looks like. Eleven of the twelve dogs are done, and Rocco is finishing now.</p>
   <div class="two">
    <div>
     <h3>What's right</h3>
@@ -187,7 +196,7 @@ footer{color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<footer class="band"><div class="wrap">Central Bark review pack, 16 Dec 2026. Every image here was drawn from your locked model sheets and tiles.</div></footer>
+<footer class="band"><div class="wrap">Central Bark review pack, updated 17 Dec 2026. Every image here was drawn from your locked model sheets and tiles.</div></footer>
 
 <script>
 {
@@ -225,8 +234,10 @@ const scenes=[
 ['The Biggest Playdate Ever, For Real!','25:00','Dogs and squirrels play together, then snack time and the finale.'],
 ['Goodnight, Mr. Mayor!','28:00','Gumbo hides from bath time, wears a bubble crown and says goodbye.']];
 document.getElementById('scenes').innerHTML=scenes.map(([t,m,d])=>`<li><b>${esc(t)}</b> <span>${esc(m)}</span><br>${esc(d)}</li>`).join('');
+const bh=[1302,1302,1302,1282,1282,1302,1302,1322,1302,1322];
+document.getElementById('boards').innerHTML=scenes.map(([t,m],i)=>{const n=String(i+1).padStart(2,'0');return `<figure style="margin:0 0 22px"><img src="img/board_${n}.jpg" alt="Scene ${i+1} storyboard page: ${esc(t)}" loading="lazy" width="1600" height="${bh[i]}"><figcaption>Scene ${i+1}: ${esc(t)} (from ${esc(m)})</figcaption></figure>`}).join('');
 
-const appr=[['cast','The 12 dogs\' turnarounds and expressions'],['side','Hudson, Richard, the squirrels, Mommy, the props and the sets'],['look','The look of the test stills']];
+const appr=[['cast','The 12 dogs\' turnarounds and expressions'],['side','Hudson, Richard, the squirrels, Mommy, the props and the sets'],['look','The look of the test stills'],['board','The Episode 1 storyboard (34 stills)']];
 document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>${esc(t)}</h3><div class="choice" role="radiogroup" aria-label="${esc(t)}">
 <label><input type="radio" name="a_${k}" value="Approved"> Approve</label><label><input type="radio" name="a_${k}" value="Needs changes"> Needs changes</label></div>
 <textarea id="n_${k}" placeholder="Anything to change? Name the dog or panel."></textarea></div>`).join('');
