@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Bark script room</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f4,#0f1a14);--ink:light-dark(#16241b,#eef5ef);--soft:light-dark(#4b5b50,#b9c9bd);
+--park:light-dark(#1f6b3f,#7fd3a0);--parkbg:light-dark(#e6f4ea,#132a1d);--pop:light-dark(#c8372d,#ff8a7d);
+--card:light-dark(#ffffff,#17251c);--line:light-dark(#d9e3dc,#2a3d30);--paper:#fffefb;--pink:#16241b;--note:#fff4c2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:22px}h2{font-size:17px;margin:0 0 6px}
+a{color:var(--park)}
+button,select{font:800 15px Nunito,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--park);background:var(--card);color:var(--ink);cursor:pointer}
+select{padding:0 10px}
+button.main{background:var(--park);color:var(--card)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.el:focus-visible{outline:2px dashed #1f6b3f;outline-offset:3px}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px max(2vw,12px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+header.top .grow{flex:1 1 auto}
+#status{font-weight:800;color:var(--park);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;padding:18px max(2vw,12px) 60px;max-width:1400px;margin:0 auto}
+aside{overflow-x:hidden;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;display:grid;gap:14px}
+.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.box p{margin:.2em 0 .6em;font-size:14px;color:var(--soft)}
+#scenes,#chars{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
+#scenes button{all:unset;cursor:pointer;display:block;width:100%;padding:5px 8px;border-radius:8px;font-weight:700}
+#scenes button:hover,#scenes button.on{background:var(--parkbg)}
+#scenes button:focus-visible{outline:3px solid var(--pop)}
+#chars li{display:flex;justify-content:space-between;padding:2px 8px}
+.keys{font-size:13px;color:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.keys dt{font-weight:800;color:var(--ink)}
+.keys dd{margin:0}
+.tool{position:sticky;top:62px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 auto 12px;max-width:8.5in;background:var(--bg);padding:6px 0}
+.tool label{font-weight:800;font-size:14px}
+#banner{max-width:8.5in;margin:0 auto 12px;background:var(--note);color:#3a2f00;border-radius:12px;padding:10px 14px;font-weight:700;display:none;gap:8px;flex-wrap:wrap;align-items:center}
+#banner.show{display:flex}
+#banner button{border-color:#3a2f00;background:#fff;color:#3a2f00}
+.paper{background:var(--paper);color:var(--pink);max-width:8.5in;margin:0 auto 24px;padding:1in 1in 1in 1.5in;box-shadow:0 4px 22px rgb(0 0 0 / .14);border-radius:4px;font:12pt/1.0 "Courier Prime","Courier New",Courier,monospace}
+.tp{text-align:center;padding:1.2in 0 .4in;border-bottom:1px dashed #c9cfca;margin-bottom:.4in}
+.tp [contenteditable]{display:block;margin:0 auto 12pt;min-height:1em;outline:none;border-radius:4px}
+.tp [contenteditable]:focus{background:#eef6f0}
+.tp .t{text-transform:uppercase;text-decoration:underline;font-weight:700}
+[contenteditable]:empty::before{content:attr(data-ph);color:#9aa59d}
+.row{position:relative}
+.el{white-space:pre-wrap;word-wrap:break-word;outline:none;min-height:12pt;margin:0 0 12pt;border-radius:3px;caret-color:#1f6b3f;width:6in;max-width:100%}
+.el:focus{background:#f1f8f3}
+.el.scene{text-transform:uppercase;font-weight:700;margin-top:24pt}
+.el.action{}
+.el.character{text-transform:uppercase;margin:0 0 0 2.2in;width:auto;max-width:3.8in}
+.el.parenthetical{margin:0 0 0 1.6in;width:auto;max-width:2.4in}
+.el.dialogue{margin:0 0 12pt 1in;width:auto;max-width:3.5in}
+.el.lyrics{margin:0 0 12pt 1in;width:auto;max-width:3.5in;font-style:italic}
+.row.indlg .el.dialogue,.row.indlg .el.lyrics{margin-bottom:0}
+.row.dlgend .el{margin-bottom:12pt!important}
+.el.transition{text-transform:uppercase;text-align:right;margin-top:12pt}
+.el.synopsis{color:#617066;font-family:Nunito,sans-serif;font-size:11pt;font-style:italic}
+.el.synopsis::after{content:" (timing)";color:#9aa59d}
+.row .tag{position:absolute;left:-1.35in;top:0;width:1.2in;text-align:right;font:700 11px Nunito,sans-serif;color:#9aa59d;opacity:0;pointer-events:none}
+.row.cur .tag{opacity:1;color:#1f6b3f}
+.note{margin:-6pt 0 12pt;max-width:6in;background:var(--note);color:#3a2f00;border-radius:8px;padding:6px 8px;font:14px/1.4 Nunito,sans-serif}
+.note b{font-size:12px}
+.note textarea{width:100%;min-height:44px;border:0;background:transparent;font:14px/1.4 Nunito,sans-serif;color:#3a2f00;resize:vertical}
+.note button{min-height:28px;font-size:12px;padding:0 10px;border-color:#8a7a2a;background:#fffbe6;color:#3a2f00}
+#ac{position:absolute;z-index:20;background:#fff;color:#16241b;border:1.5px solid #1f6b3f;border-radius:10px;box-shadow:0 6px 20px rgb(0 0 0 / .18);list-style:none;margin:0;padding:4px;font:12pt "Courier Prime",monospace;display:none;max-height:240px;overflow:auto}
+#ac li{padding:4px 10px;border-radius:6px;cursor:pointer;text-transform:uppercase}
+#ac li.on{background:#e6f4ea}
+dialog{border:0;border-radius:16px;padding:18px 20px;max-width:min(560px,92vw);background:var(--card);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0 / .3)}
+dialog::backdrop{background:rgb(0 0 0 / .35)}
+#vlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;max-height:50vh;overflow:auto}
+#vlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px}
+.help{max-width:8.5in;margin:0 auto 12px;font-size:15px}
+.help summary{cursor:pointer;font-weight:800}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){header.top{position:static}header.top h1{font-size:19px}.tool{top:0}.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;order:2}aside .box:last-child{display:none}.paper{padding:.5in .35in;font-size:11pt}.row .tag{display:none}.el,.el.character{width:auto}.el.character{margin-left:38%}.el.dialogue,.el.lyrics{margin-left:16%}.el.parenthetical{margin-left:26%}}
+@page{size:letter;margin:1in 1in 1in 1.5in;@top-right{content:counter(page) ".";font:12pt "Courier Prime",monospace}}
+@page:first{@top-right{content:none}}
+@media print{
+ body{background:#fff}
+ header.top,aside,.tool,#banner,.help,.note,#ac,.row .tag{display:none!important}
+ .layout{display:block;padding:0}
+ .paper{box-shadow:none;padding:0;margin:0;max-width:none;border-radius:0}
+ .tp{height:9in;border:0;padding-top:3in;break-after:page}
+ .el:focus{background:none}
+ .el.synopsis{display:none}
+ .el.scene{break-after:avoid}.el.character,.el.parenthetical{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <h1>Central Bark script room</h1>
+ <a href="index.html">Back to the review pack</a>
+ <span class="grow"></span>
+ <div class="bar">
+  <label class="vh" for="pick">Script</label><select id="pick"></select>
+  <label class="vh" for="who">I am</label><select id="who"><option>Andrea</option><option>Talha</option></select>
+  <button id="send" class="main" type="button">Send to Talha</button>
+  <button id="vers" type="button">Versions</button>
+  <label class="vh" for="exp">Download or print</label>
+  <select id="exp"><option value="">Download or print...</option><option value="pdf">Print or save as PDF</option><option value="fdx">Final Draft file (.fdx)</option><option value="fountain">Fountain file (.fountain)</option><option value="import">Open a script file...</option><option value="new">Start a new script</option></select>
+  <input type="file" id="file" accept=".fountain,.txt,.fdx,.spmd" hidden>
+ </div>
+ <span id="status" role="status" aria-live="polite">Loading...</span>
+</header>
+
+<div class="layout">
+ <aside>
+  <div class="box"><h2>Scenes</h2><ol id="scenes"></ol></div>
+  <div class="box"><h2>Who speaks</h2><ul id="chars"></ul><p id="pages"></p></div>
+  <div class="box"><h2>Keys</h2>
+   <dl class="keys"><dt>Enter</dt><dd>next line, in the right format</dd><dt>Tab</dt><dd>change the line type</dd><dt>Shift+Enter</dt><dd>new line inside this one</dd><dt>Ctrl+1 to 8</dt><dd>pick a type directly</dd><dt>Ctrl+M</dt><dd>add a note on this line</dd></dl>
+  </div>
+ </aside>
+ <main>
+  <details class="help"><summary>How the script room works</summary>
+   <p>Write the way you would in WriterDuet or Final Draft. The page sets the screenplay layout for you: press Enter after a character's name and you're on their line, press Enter after a line and the next name is ready. Start a line with INT. or EXT. and it becomes a scene heading. Names you've used pop up as you type them.</p>
+   <p>Everything you type is kept on this device as you go, and a copy goes to Talha a few seconds after you stop. Press Send to Talha when a part is ready. When Talha posts a new version, a yellow bar at the top lets you open it. Your own copy stays under Versions.</p>
+   <p>Download or print gives you a proper screenplay PDF, or a Final Draft file that WriterDuet and Final Draft can open.</p>
+  </details>
+  <div id="banner" role="status"></div>
+  <div class="tool">
+   <label for="type">This line is</label>
+   <select id="type">
+    <option value="scene">Scene heading</option><option value="action">Action</option><option value="character">Character</option><option value="parenthetical">Parenthetical</option><option value="dialogue">Dialogue</option><option value="transition">Transition</option><option value="lyrics">Song lyrics</option><option value="synopsis">Timing or summary</option>
+   </select>
+   <button id="addnote" type="button">Add a note</button>
+  </div>
+  <article class="paper" id="paper">
+   <div class="tp">
+    <div contenteditable="plaintext-only" class="t" id="tp_title" data-ph="Title" spellcheck="true"></div>
+    <div contenteditable="plaintext-only" id="tp_credit" data-ph="Written by"></div>
+    <div contenteditable="plaintext-only" id="tp_author" data-ph="Writers"></div>
+    <div contenteditable="plaintext-only" id="tp_date" data-ph="Draft date"></div>
+   </div>
+   <div id="body"></div>
+  </article>
+ </main>
+</div>
+<ul id="ac" role="listbox" aria-label="Suggestions"></ul>
+<dialog id="vdlg"><h2>Versions of this script</h2><p style="margin:0;font-size:14px">Every time you send, open Talha's version or open a file, the page keeps a copy here first. Open one to go back to it; the current one is saved as a version too.</p><ul id="vlist"></ul><form method="dialog"><button>Close</button></form></dialog>
+
+<script src="script/fountain.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TYPES=['scene','action','character','parenthetical','dialogue','transition','lyrics','synopsis'];
+const LABEL={scene:'Scene heading',action:'Action',character:'Character',parenthetical:'Parenthetical',dialogue:'Dialogue',transition:'Transition',lyrics:'Song lyrics',synopsis:'Timing'};
+const NEXT={scene:'action',action:'action',character:'dialogue',parenthetical:'dialogue',dialogue:'character',lyrics:'lyrics',transition:'scene',synopsis:'action'};
+const TAB={action:'character',character:'transition',transition:'scene',scene:'action',dialogue:'parenthetical',parenthetical:'dialogue',lyrics:'dialogue',synopsis:'action'};
+const CAST=['GUMBO','SIMBA','BOOGIE','EINSTEIN','OLLIE','SPARTAN','DRAMA','PEPPER','RUTHIE','CLOUD','LUCA','ROCCO','HUDSON','RICHARD','MOMMY','BOBBY','SANTA','EVERYONE','NARRATOR'];
+const PLACES=["INT. GUMBO'S BEDROOM - MORNING","INT. LIVING ROOM - DAY","INT. BATHROOM - NIGHT","EXT. CENTRAL PARK - DOG HILL - DAY","EXT. CENTRAL PARK SOUTH - DAY","EXT. CENTRAL PARK - NIGHT"];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScvX5hgBJovxeSOzaEcDBl6t6PM-RS5nzk0H79WXGgMVi4r2w/formResponse';
+const ENTRY='entry.1125014299';
+const CHUNK=40000;
+const LOCAL=/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
+let LIST=[{id:'christmas',title:'The Christmas Episode',file:'christmas.fountain'},{id:'ep1',title:'Episode 1: Who Took the Toys?',file:'ep1.fountain'}];
+let S=null,cur=null,uid=0,saveT=null,sendT=null,lastSent='';
+const nid=()=>'e'+(++uid);
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const status=t=>{$('status').textContent=t};
+const clock=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const who=()=>$('who').value;
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+
+/* ---------- Fountain in and out ---------- */
+const clean=t=>String(t||'').replace(/<br \/>/g,'\n').replace(/<\/?span[^>]*>/g,'');
+function fromFountain(src){
+ src=String(src).replace(/\r\n?/g,'\n').replace(/^\s+/,'');
+ const meta={title:'',credit:'',author:'',date:''};const els=[];
+ const first=src.split(/\n\s*\n/)[0];
+ if(/^(title|credit|author|authors|source|draft date|date|contact|copyright|notes)\s*:/i.test(first)){
+  for(const l of first.split('\n')){const m=l.match(/^([a-z ]+?)\s*:\s*(.*)$/i);if(!m)continue;const k=m[1].toLowerCase();
+   if(k==='title')meta.title=m[2];else if(k==='credit')meta.credit=m[2];else if(k==='author'||k==='authors')meta.author=m[2];else if(k==='draft date'||k==='date')meta.date=m[2]}
+  src=src.slice(first.length).replace(/^\s+/,'');
+ }
+ const out=fountain.parse(src,true);
+ const push=(t,x)=>{let n='';x=clean(x).replace(/<!--\s*([\s\S]*?)\s*-->/g,(m,a)=>{n+=(n?'\n':'')+a.trim();return''}).replace(/[ \t]+$/,'');
+  if((t==='action'||t==='transition'||t==='scene')&&x.startsWith('!')){t='action';x=x.slice(1)}
+  if(t==='dialogue'&&/^~/m.test(x)){const g=[];for(const l of x.split('\n')){const ly=/^~/.test(l);const last=g[g.length-1];if(last&&last.ly===ly)last.l.push(l);else g.push({ly,l:[l]})}
+   if(g.length>1){g.forEach((q,j)=>push(q.ly?'lyrics':'dialogue',q.l.map(l=>q.ly?l:l).join('\n')+(j===g.length-1&&n?' <!-- '+n+' -->':'')));return}}
+  if((t==='action'||t==='dialogue'||t==='lyrics')&&/^~/.test(x)){t='lyrics';x=x.replace(/^~ ?/gm,'')}
+  if(!x.trim()&&n&&els.length){const p=els[els.length-1];p.n=(p.n?p.n+'\n':'')+n;return}
+  els.push({id:nid(),t,x:x.trim(),n})};
+ for(const k of out.tokens||[]){
+  switch(k.type){
+   case 'title':meta.title=clean(k.text);break;
+   case 'credit':meta.credit=clean(k.text);break;
+   case 'author':case 'authors':meta.author=clean(k.text);break;
+   case 'draft_date':case 'date':meta.date=clean(k.text);break;
+   case 'scene_heading':push('scene',k.text);break;
+   case 'transition':push('transition',k.text);break;
+   case 'character':push('character',String(k.text).replace(/^@/,''));break;
+   case 'parenthetical':push('parenthetical',k.text);break;
+   case 'dialogue':push('dialogue',k.text);break;
+   case 'synopsis':case 'section':push('synopsis',k.text);break;
+   case 'note':push('action','<!-- '+k.text+' -->');break;
+   case 'action':case 'centered':push('action',k.text);break;
+  }}
+ return {meta,els};
+}
+const isDlg=t=>t==='dialogue'||t==='parenthetical'||t==='lyrics';
+function toFountain(s){
+ const L=[];const m=s.meta;
+ if(m.title)L.push('Title: '+m.title);if(m.credit)L.push('Credit: '+m.credit);if(m.author)L.push('Author: '+m.author);if(m.date)L.push('Draft date: '+m.date);
+ if(L.length)L.push('');
+ const note=e=>e.n?' [['+e.n.replace(/\]\]/g,'] ]')+']]':'';
+ s.els.forEach((e,i)=>{const x=e.x.replace(/\n{2,}/g,'\n');const nx=s.els[i+1];let line;
+  switch(e.t){
+   case 'scene':line=(/^(int|ext|est|int\.?\/ext|i\/e)[. ]/i.test(x)?'':'.')+x.toUpperCase();break;
+   case 'character':line=x.toUpperCase().replace(/[’‘]/g,"'");break;
+   case 'parenthetical':line=/^\(.*\)$/.test(x)?x:'('+x.replace(/^\(|\)$/g,'')+')';break;
+   case 'dialogue':line=x;break;
+   case 'lyrics':line=x.split('\n').map(l=>'~'+l).join('\n');break;
+   case 'transition':line=/TO:$/.test(x.toUpperCase())?x.toUpperCase():'> '+x.toUpperCase();break;
+   case 'synopsis':line='= '+x;break;
+   default:{const f1=x.split('\n')[0];line=(f1===f1.toUpperCase()&&/[A-Z]/.test(f1))||/^(int|ext|est|i\/e)[. ]/i.test(x)||/TO:$/.test(x)||/^[.>=~@#!\[]/.test(x)?'!'+x:x}
+  }
+  L.push(line+note(e));
+  const keep=(e.t==='character'||isDlg(e.t))&&nx&&isDlg(nx.t);
+  if(!keep)L.push('');
+ });
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toFDX(s){
+ const T={scene:'Scene Heading',action:'Action',character:'Character',parenthetical:'Parenthetical',dialogue:'Dialogue',lyrics:'Dialogue',transition:'Transition',synopsis:'General'};
+ const p=(type,t,al)=>`    <Paragraph Type="${type}"${al?` Alignment="${al}"`:''}><Text>${xe(t)}</Text></Paragraph>`;
+ const body=s.els.filter(e=>e.x.trim()).map(e=>p(T[e.t],['scene','character','transition'].includes(e.t)?e.x.toUpperCase():e.x)).join('\n');
+ const m=s.meta,tp=[m.title&&p('Action',m.title.toUpperCase(),'Center'),m.credit&&p('Action',m.credit,'Center'),m.author&&p('Action',m.author,'Center'),m.date&&p('Action',m.date,'Center')].filter(Boolean).join('\n');
+ return `<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n<FinalDraft DocumentType="Script" Template="No" Version="5">\n  <Content>\n${body}\n  </Content>\n  <TitlePage>\n   <Content>\n${tp}\n   </Content>\n  </TitlePage>\n</FinalDraft>\n`;
+}
+function fromFDX(src){
+ const d=new DOMParser().parseFromString(src,'application/xml');
+ const R={'scene heading':'scene','action':'action','character':'character','parenthetical':'parenthetical','dialogue':'dialogue','transition':'transition','shot':'scene','general':'action'};
+ const els=[];
+ for(const p of d.querySelectorAll('Content > Paragraph')){if(p.closest('TitlePage'))continue;const x=[...p.querySelectorAll('Text')].map(t=>t.textContent).join('');els.push({id:nid(),t:R[(p.getAttribute('Type')||'').toLowerCase()]||'action',x:x.trim(),n:''})}
+ const tp=[...d.querySelectorAll('TitlePage Paragraph')].map(p=>[...p.querySelectorAll('Text')].map(t=>t.textContent).join('').trim()).filter(Boolean);
+ return {meta:{title:tp[0]||'',credit:tp[1]||'',author:tp[2]||'',date:tp[3]||''},els};
+}
+
+/* ---------- rendering ---------- */
+const body=$('body');
+const rowOf=id=>body.querySelector(`.row[data-id="${id}"]`);
+const elOf=id=>body.querySelector(`.el[data-id="${id}"]`);
+const idx=id=>S.els.findIndex(e=>e.id===id);
+function rowHTML(e){
+ const r=document.createElement('div');r.className='row';r.dataset.id=e.id;
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=LABEL[e.t];
+ const d=document.createElement('div');d.className='el '+e.t;d.dataset.id=e.id;d.setAttribute('contenteditable','plaintext-only');
+ if(d.contentEditable!=='plaintext-only')d.setAttribute('contenteditable','true');
+ d.setAttribute('role','textbox');d.setAttribute('aria-label',LABEL[e.t]);d.spellcheck=true;d.textContent=e.x;
+ r.append(tag,d);
+ if(e.n!=null&&e.n!==''||e.open)r.append(noteBox(e));
+ return r;
+}
+function noteBox(e){
+ const b=document.createElement('div');b.className='note';
+ const h=document.createElement('b');h.textContent='Note';
+ const ta=document.createElement('textarea');ta.value=e.n||'';ta.setAttribute('aria-label','Note on this line');ta.placeholder='Write a note for each other. It stays off the printed script.';
+ ta.addEventListener('input',()=>{e.n=ta.value;changed()});
+ const del=document.createElement('button');del.type='button';del.textContent='Remove note';
+ del.onclick=()=>{e.n='';e.open=false;b.remove();changed()};
+ b.append(h,ta,del);return b;
+}
+function render(){
+ body.textContent='';
+ for(const e of S.els)body.append(rowHTML(e));
+ $('tp_title').textContent=S.meta.title||'';$('tp_credit').textContent=S.meta.credit||'';$('tp_author').textContent=S.meta.author||'';$('tp_date').textContent=S.meta.date||'';
+ groups();side();
+}
+function groups(){
+ const rows=[...body.children];
+ S.els.forEach((e,i)=>{const r=rows[i];if(!r)return;const nx=S.els[i+1];
+  const inb=(e.t==='character'||isDlg(e.t));
+  r.classList.toggle('indlg',inb);r.classList.toggle('dlgend',inb&&!(nx&&isDlg(nx.t)))});
+}
+function setType(e,t,keepFocus=true){
+ e.t=t;const r=rowOf(e.id),d=elOf(e.id);if(!r)return;
+ d.className='el '+t;d.setAttribute('aria-label',LABEL[t]);r.querySelector('.tag').textContent=LABEL[t];
+ $('type').value=t;groups();changed();if(keepFocus)d.focus();
+}
+function insertAfter(i,e,focusStart=true){
+ S.els.splice(i+1,0,e);const r=rowHTML(e);
+ const ref=body.children[i];ref?ref.after(r):body.prepend(r);
+ groups();focusEl(e.id,focusStart?0:e.x.length);changed();
+}
+function removeAt(i){const e=S.els[i];S.els.splice(i,1);rowOf(e.id)?.remove();groups();changed()}
+function caret(d){const s=getSelection();if(!s.rangeCount)return 0;const r=s.getRangeAt(0);const pre=r.cloneRange();pre.selectNodeContents(d);pre.setEnd(r.startContainer,r.startOffset);return pre.toString().length}
+function focusEl(id,pos){
+ const d=elOf(id);if(!d)return;d.focus();
+ const tw=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let n,left=pos==null?d.textContent.length:pos,last=null;
+ const s=getSelection(),r=document.createRange();
+ while(n=tw.nextNode()){last=n;if(left<=n.length){r.setStart(n,left);r.collapse(true);s.removeAllRanges();s.addRange(r);return}left-=n.length}
+ r.selectNodeContents(d);r.collapse(false);s.removeAllRanges();s.addRange(r);
+}
+const textOf=d=>d.innerText.replace(/\n$/,'').replace(/\u00a0/g,' ');
+
+/* ---------- sidebar ---------- */
+function side(){
+ const sc=$('scenes');sc.textContent='';let n=0;
+ S.els.forEach(e=>{if(e.t!=='scene')return;n++;const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.dataset.id=e.id;b.textContent=n+'. '+(e.x.trim()||'(no heading yet)').toUpperCase();b.onclick=()=>{rowOf(e.id).scrollIntoView({block:'center',behavior:'smooth'});focusEl(e.id,0)};li.append(b);sc.append(li)});
+ if(!n)sc.innerHTML='<li style="color:var(--soft);padding:4px 8px">No scenes yet</li>';
+ const c={};S.els.forEach(e=>{if(e.t==='character'&&e.x.trim()){const k=e.x.trim().toUpperCase().replace(/\s*\(.*\)$/,'');c[k]=(c[k]||0)+1}});
+ const ch=$('chars');ch.textContent='';Object.entries(c).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=k;const b=document.createElement('span');b.textContent=v;li.append(a,b);ch.append(li)});
+ if(!ch.children.length)ch.innerHTML='<li style="color:var(--soft)">Nobody yet</li>';
+ const W={scene:60,action:60,character:38,parenthetical:24,dialogue:35,lyrics:35,transition:60,synopsis:0};
+ let lines=0;S.els.forEach((e,i)=>{if(!W[e.t])return;lines+=e.x.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/W[e.t])),0);const nx=S.els[i+1];if(!((e.t==='character'||isDlg(e.t))&&nx&&isDlg(nx.t)))lines+=1;if(e.t==='scene')lines+=1});
+ const p=Math.max(1,Math.round(lines/54*10)/10);$('pages').textContent=`About ${p} page${p===1?'':'s'}, roughly ${Math.round(p)} minute${Math.round(p)===1?'':'s'} of screen time.`;
+}
+function markScene(){
+ if(!cur)return;let i=idx(cur);while(i>=0&&S.els[i].t!=='scene')i--;
+ const sid=i>=0?S.els[i].id:null;for(const b of $('scenes').querySelectorAll('button'))b.classList.toggle('on',b.dataset.id===sid);
+}
+
+/* ---------- autocomplete ---------- */
+const ac=$('ac');let acItems=[],acOn=-1,acFor=null;
+function names(){const s=new Set(CAST);S.els.forEach(e=>{if(e.t==='character'&&e.x.trim())s.add(e.x.trim().toUpperCase())});return[...s]}
+function places(){const s=new Set();S.els.forEach(e=>{if(e.t==='scene'&&/^(int|ext)/i.test(e.x))s.add(e.x.trim().toUpperCase())});PLACES.forEach(p=>s.add(p));return[...s]}
+function suggest(e,d){
+ const q=textOf(d).toUpperCase();let pool=[];
+ if(e.t==='character')pool=names();else if(e.t==='scene'&&/^(INT|EXT|I\/E|EST)/.test(q))pool=places();
+ acItems=q?pool.filter(n=>n.startsWith(q)&&n!==q).slice(0,8):[];
+ if(!acItems.length){hideAc();return}
+ acFor=e.id;acOn=0;ac.textContent='';
+ acItems.forEach((n,i)=>{const li=document.createElement('li');li.textContent=n;li.setAttribute('role','option');li.onmousedown=ev=>{ev.preventDefault();acOn=i;pickAc()};ac.append(li)});
+ paintAc();const r=d.getBoundingClientRect();ac.style.left=(r.left+scrollX)+'px';ac.style.top=(r.bottom+scrollY+4)+'px';ac.style.display='block';
+}
+function paintAc(){[...ac.children].forEach((li,i)=>{li.classList.toggle('on',i===acOn);li.setAttribute('aria-selected',i===acOn)})}
+function hideAc(){ac.style.display='none';acItems=[];acFor=null}
+function pickAc(){const e=S.els[idx(acFor)];if(!e)return hideAc();e.x=acItems[acOn];elOf(e.id).textContent=e.x;focusEl(e.id);hideAc();changed()}
+
+/* ---------- typing ---------- */
+body.addEventListener('focusin',ev=>{const d=ev.target.closest('.el');if(!d)return;cur=d.dataset.id;for(const r of body.querySelectorAll('.row.cur'))r.classList.remove('cur');rowOf(cur).classList.add('cur');$('type').value=S.els[idx(cur)].t;markScene()});
+body.addEventListener('input',ev=>{
+ const d=ev.target.closest('.el');if(!d)return;const e=S.els[idx(d.dataset.id)];if(!e)return;
+ e.x=textOf(d);
+ if(e.t==='action'&&/^(int|ext|est|i\/e)[. ]/i.test(e.x))setType(e,'scene');
+ else if(e.t==='action'&&/^[A-Z ]+ TO:$/.test(e.x))setType(e,'transition');
+ else if(e.t==='dialogue'&&/^\([^)\n]*\)?$/.test(e.x)){const c=caret(d);setType(e,'parenthetical');focusEl(e.id,c)}
+ suggest(e,d);changed();
+});
+body.addEventListener('paste',ev=>{
+ const d=ev.target.closest('.el');if(!d)return;ev.preventDefault();
+ const t=(ev.clipboardData||window.clipboardData).getData('text/plain').replace(/\r\n?/g,'\n');
+ if(/\n\s*\n/.test(t.trim())){const p=fromFountain(t);const i=idx(d.dataset.id);const e=S.els[i];
+  if(!e.x.trim()){S.els.splice(i,1,...p.els)}else S.els.splice(i+1,0,...p.els);render();changed();status('Pasted '+p.els.length+' lines.');return}
+ document.execCommand('insertText',false,t);
+});
+body.addEventListener('keydown',ev=>{
+ const d=ev.target.closest('.el');if(!d)return;const i=idx(d.dataset.id),e=S.els[i];if(!e)return;
+ const mod=ev.ctrlKey||ev.metaKey;
+ if(ac.style.display==='block'){
+  if(ev.key==='ArrowDown'){ev.preventDefault();acOn=(acOn+1)%acItems.length;paintAc();return}
+  if(ev.key==='ArrowUp'){ev.preventDefault();acOn=(acOn-1+acItems.length)%acItems.length;paintAc();return}
+  if(ev.key==='Enter'||ev.key==='Tab'){ev.preventDefault();pickAc();return}
+  if(ev.key==='Escape'){hideAc();return}
+ }
+ if(mod&&/^[1-8]$/.test(ev.key)){ev.preventDefault();setType(e,TYPES[+ev.key-1]);return}
+ if(mod&&(ev.key==='m'||ev.key==='M')){ev.preventDefault();addNote();return}
+ if(ev.key==='Tab'){ev.preventDefault();setType(e,ev.shiftKey?'action':TAB[e.t]);return}
+ if(ev.key==='Enter'&&!ev.shiftKey){
+  ev.preventDefault();hideAc();
+  const x=textOf(d);
+  if(!x.trim()){setType(e,e.t==='action'?'scene':'action');return}
+  const at=caret(d);const before=x.slice(0,at),after=x.slice(at);
+  if(after.trim()&&before.trim()){e.x=before.replace(/\s+$/,'');d.textContent=e.x;insertAfter(i,{id:nid(),t:e.t,x:after.replace(/^\s+/,''),n:''});return}
+  if(e.t==='parenthetical'&&!/\)$/.test(x.trim())){e.x=(x.trim().startsWith('(')?'':'(')+x.trim()+')';d.textContent=e.x}
+  insertAfter(i,{id:nid(),t:NEXT[e.t],x:'',n:''});return;
+ }
+ if(ev.key==='Backspace'&&caret(d)===0&&getSelection().isCollapsed&&i>0){
+  ev.preventDefault();const p=S.els[i-1];const len=p.x.length;
+  if(!textOf(d)){removeAt(i);focusEl(p.id,len);return}
+  p.x=p.x+textOf(d);if(e.n)p.n=(p.n?p.n+'\n':'')+e.n;elOf(p.id).textContent=p.x;removeAt(i);if(p.n&&!rowOf(p.id).querySelector('.note'))rowOf(p.id).append(noteBox(p));focusEl(p.id,len);return;
+ }
+ if((ev.key==='ArrowUp'||ev.key==='ArrowDown')&&!ev.shiftKey){
+  const s=getSelection();if(!s.rangeCount)return;const rr=s.getRangeAt(0).getClientRects()[0]||d.getBoundingClientRect();const box=d.getBoundingClientRect();const lh=parseFloat(getComputedStyle(d).lineHeight)||16;
+  if(ev.key==='ArrowUp'&&rr.top-box.top<lh*0.9&&i>0){ev.preventDefault();focusEl(S.els[i-1].id)}
+  if(ev.key==='ArrowDown'&&box.bottom-rr.bottom<lh*0.9&&i<S.els.length-1){ev.preventDefault();focusEl(S.els[i+1].id,0)}
+ }
+});
+document.addEventListener('click',ev=>{if(!ev.target.closest('#ac'))hideAc()});
+$('type').addEventListener('change',()=>{const e=S.els[idx(cur)];if(e)setType(e,$('type').value)});
+function addNote(){const e=S.els[idx(cur)];if(!e)return;const r=rowOf(e.id);let b=r.querySelector('.note');if(!b){e.open=true;if(!e.n)e.n='';b=noteBox(e);r.append(b)}const ta=b.querySelector('textarea');if(!ta.value)ta.value=who()+': ';ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
+$('addnote').onclick=addNote;
+for(const [id,k] of [['tp_title','title'],['tp_credit','credit'],['tp_author','author'],['tp_date','date']]){$(id).addEventListener('input',()=>{S.meta[k]=$(id).innerText.trim();changed()});$(id).addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(id==='tp_date'&&S.els[0])focusEl(S.els[0].id,0)}})}
+
+/* ---------- saving and sending ---------- */
+const K=id=>'cb_script_'+id;
+function changed(){
+ clearTimeout(saveT);saveT=setTimeout(()=>{S.local=true;S.at=Date.now();const ok=store.set(K(S.id),S);side();markScene();status(ok?'Kept on this device at '+clock()+'.':'This browser would not save. Please send to Talha.')},400);
+ clearTimeout(sendT);sendT=setTimeout(()=>send(false),20000);
+}
+function snapshot(label){const v=store.get(K(S.id)+'_v',[]);const f=toFountain(S);if(v[0]&&v[0].f===f)return;v.unshift({at:Date.now(),by:label,f});store.set(K(S.id)+'_v',v.slice(0,25))}
+async function send(final){
+ clearTimeout(sendT);const f=toFountain(S);if(!final&&f===lastSent)return;
+ const parts=[];for(let i=0;i<f.length;i+=CHUNK)parts.push(f.slice(i,i+CHUNK));if(!parts.length)parts.push('');
+ status(final?'Sending to Talha...':'Saving a copy for Talha...');
+ try{
+  if(LOCAL){await new Promise(r=>setTimeout(r,150))}else for(let p=0;p<parts.length;p++){const b=new URLSearchParams();b.append(ENTRY,`SCRIPT ROOM: ${S.title||S.id}\nFrom: ${who()}\n${final?'SENT':'Draft, saved as they typed'}${parts.length>1?`\nPart ${p+1} of ${parts.length}`:''}\n\n${parts[p]}`);await fetch(FORM,{method:'POST',mode:'no-cors',body:b})}
+  lastSent=f;if(final)snapshot(who()+', sent');
+  status((final?'Sent to Talha at ':'A copy went to Talha at ')+clock()+'.');
+ }catch(err){status('Not sent: no connection. Your script is kept on this device. Press Send to Talha when you are back online.')}
+}
+$('send').onclick=()=>send(true);
+document.addEventListener('visibilitychange',()=>{if(LOCAL)return;if(document.visibilityState==='hidden'&&sendT){clearTimeout(sendT);sendT=null;const f=toFountain(S);if(f!==lastSent){const b=new URLSearchParams();b.append(ENTRY,`SCRIPT ROOM: ${S.title||S.id}\nFrom: ${who()}\nDraft, saved as they typed\n\n${f.slice(0,CHUNK)}`);try{navigator.sendBeacon(FORM,b);lastSent=f}catch(e){}}}});
+$('who').value=store.get('cb_script_who','Andrea');$('who').onchange=()=>{store.set('cb_script_who',who());$('send').textContent=who()==='Talha'?'Send a copy':'Send to Talha'};$('who').onchange();
+
+/* ---------- versions ---------- */
+$('vers').onclick=()=>{
+ const v=store.get(K(S.id)+'_v',[]);const ul=$('vlist');ul.textContent='';
+ if(!v.length){ul.innerHTML='<li>No versions yet. One is kept each time you send.</li>'}
+ v.forEach(x=>{const li=document.createElement('li');const s=document.createElement('span');s.textContent=new Date(x.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+', '+x.by;const b=document.createElement('button');b.type='button';b.textContent='Open';b.onclick=()=>{snapshot('Before going back');load(fromFountain(x.f),true);$('vdlg').close();status('Opened the version from '+s.textContent+'.')};li.append(s,b);ul.append(li)});
+ $('vdlg').showModal();
+};
+
+/* ---------- loading ---------- */
+function load(p,isLocalEdit){S.meta=p.meta;S.els=p.els.length?p.els:[{id:nid(),t:'scene',x:'',n:''}];render();if(isLocalEdit)changed()}
+function fresh(id,title){return{id,title,meta:{title:'',credit:'',author:'',date:''},els:[],base:'',local:false}}
+async function open(id){
+ hideAc();const item=LIST.find(x=>x.id===id)||{id,title:id};
+ const saved=store.get(K(id),null);
+ let server=null;
+ if(item.file){try{const r=await fetch('script/'+item.file+'?t='+Date.now(),{cache:'no-store'});if(r.ok)server=await r.text()}catch(e){}}
+ const sh=server?hash(server):'';
+ if(saved&&saved.els){
+  S=saved;S.els.forEach(e=>{e.id=nid()});render();
+  status('Your script is back, as you left it.');
+  if(server&&sh!==S.base){
+   const b=$('banner');b.textContent='';const t=document.createElement('span');t.textContent=S.local?'Talha posted a new version of this script. Open it? Your own copy is kept under Versions.':'There is a newer version of this script.';
+   const y=document.createElement('button');y.type='button';y.textContent='Open the new version';y.onclick=()=>{snapshot(who()+"'s copy before update");S.base=sh;S.local=false;load(fromFountain(server));store.set(K(id),S);b.classList.remove('show');status('Opened the new version.')};
+   const n=document.createElement('button');n.type='button';n.textContent='Keep mine';n.onclick=()=>{S.base=sh;store.set(K(id),S);b.classList.remove('show')};
+   b.append(t,y,n);b.classList.add('show');
+   if(!S.local){y.click()}
+  }
+ }else{
+  S=fresh(id,item.title);
+  if(server){S.base=sh;load(fromFountain(server));store.set(K(id),S)}else load({meta:{title:item.title},els:[]});
+  status('Ready. Click anywhere on the page to write.');
+ }
+ S.title=item.title;lastSent=toFountain(S);store.set('cb_script_open',id);$('pick').value=id;
+}
+function fillPick(){const p=$('pick');p.textContent='';const extra=store.get('cb_script_mine',[]);for(const x of [...LIST,...extra]){const o=document.createElement('option');o.value=x.id;o.textContent=x.title;p.append(o)}}
+$('pick').onchange=()=>{$('banner').classList.remove('show');open($('pick').value)};
+const download=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const slug=()=>(S.meta.title||S.title||'script').replace(/[^\w]+/g,'_').replace(/^_|_$/g,'').slice(0,60)||'script';
+$('exp').onchange=()=>{const v=$('exp').value;$('exp').value='';
+ if(v==='pdf'){window.print()}
+ else if(v==='fdx'){download(slug()+'.fdx',toFDX(S),'application/xml')}
+ else if(v==='fountain'){download(slug()+'.fountain',toFountain(S),'text/plain')}
+ else if(v==='import'){$('file').click()}
+ else if(v==='new'){const name=(prompt('What is the new script called?')||'').trim();if(!name)return;const id='mine_'+Date.now().toString(36);const m=store.get('cb_script_mine',[]);m.push({id,title:name});store.set('cb_script_mine',m);fillPick();S=fresh(id,name);load({meta:{title:name,credit:'Written by',author:who()},els:[]});S.title=name;store.set(K(id),S);$('pick').value=id;store.set('cb_script_open',id)}
+};
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const t=await f.text();snapshot('Before opening '+f.name);const p=/\.fdx$/i.test(f.name)||/<FinalDraft/.test(t)?fromFDX(t):fromFountain(t);load(p,true);status('Opened '+f.name+'.');$('file').value=''};
+
+window.__cb=()=>S;window.__cbx={toFountain,fromFountain,toFDX,fromFDX};
+(async()=>{
+ try{const r=await fetch('script/index.json?t='+Date.now(),{cache:'no-store'});if(r.ok)LIST=await r.json()}catch(e){}
+ fillPick();
+ const q=new URLSearchParams(location.search).get('s');
+ const want=q||store.get('cb_script_open',LIST[0].id);
+ await open([...LIST,...store.get('cb_script_mine',[])].some(x=>x.id===want)?want:LIST[0].id);
+})();
+}
+</script>
+</body>
+</html>
