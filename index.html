@@ -131,7 +131,7 @@ footer{color:var(--soft);font-size:14px}
  <div class="wrap">
   <h2>Cloud is the biggest dog</h2>
   <p>Here are all 12 dogs on one line, tallest to shortest. Cloud is 100, Luca 76, Ollie 74, Simba 70, Drama 68, Boogie 64, Rocco 58, Einstein 56, Ruthie 55, Spartan 53, Gumbo 45 and Coco 42. The grey shape is where the new Gumbo goes. We checked the storyboard too: Cloud shows up in 10 panels and looks too small in 6 of them, so we'll fix those when we redraw. He's also missing from the finale group shot, so we'll add him there.</p>
-  <p class="note">Pepper is Coco now. Her tag in these pictures still says PEPPER, and we'll change it to COCO when we redraw her sheet.</p>
+  <p class="note">Pepper is Coco now. Her own pictures in the cast section say COCO. The little tag on her in this chart still says PEPPER, and we will fix it when we redraw the chart with the new Gumbo.</p>
   <div style="overflow-x:auto"><img src="img/cast_size.jpg?v=1220c" alt="Size chart of all 12 dogs side by side, Cloud tallest at the left, Coco smallest at the right, with a grey shape for the new Gumbo" width="2400" height="498" loading="lazy" style="min-width:900px"></div>
  </div>
 </section>
@@ -311,9 +311,9 @@ const dogs=[
 ['luca','Luca','Star-patch sneakers on all four paws, orange collar'],
 ['rocco','Rocco','Spiky crown tuft, black wayfarers, gold-star collar']];
 document.getElementById('dogs').innerHTML=dogs.map(([k,n,d])=>`<article class="dog"><header><h3>${esc(n)}</h3><p>${esc(d)}</p></header><div class="trio">
-<figure><img src="img/${k}_sheet.jpg?v=1218" alt="${esc(n)} locked model sheet" loading="lazy"><figcaption>Your model sheet</figcaption></figure>
-<figure><img src="img/${k}_turn.jpg?v=1218" alt="${esc(n)} turnaround: front, three-quarter, side and back" loading="lazy"><figcaption>New turnaround</figcaption></figure>
-<figure><img src="img/${k}_expr.jpg?v=1218" alt="${esc(n)} six expressions" loading="lazy"><figcaption>Happy, sad, surprised / angry, scared, sleepy</figcaption></figure></div></article>`).join('');
+<figure><img src="img/${k}_sheet.jpg?v=1220" alt="${esc(n)} locked model sheet" loading="lazy"><figcaption>Your model sheet</figcaption></figure>
+<figure><img src="img/${k}_turn.jpg?v=1220" alt="${esc(n)} turnaround: front, three-quarter, side and back" loading="lazy"><figcaption>New turnaround</figcaption></figure>
+<figure><img src="img/${k}_expr.jpg?v=1220" alt="${esc(n)} six expressions" loading="lazy"><figcaption>Happy, sad, surprised / angry, scared, sleepy</figcaption></figure></div></article>`).join('');
 
 const songs=[['Little Paws and Great Big Hearts','1:43 opening theme, scene 1',103],['Gum-Gum-Gumbo: Littlest Legend','2:05 Gumbo heads for the park, scene 2',125],['Woof-a Wiggle!','1:10 dance-along, scene 6',70],['Different Paws, One Park','1:30 finale, first recording, scene 9',90]];
 document.getElementById('songs').innerHTML=songs.map(([t,l,s])=>`<div class="song"><span>${esc(t)}</span><span class="bar" style="width:max(9em,${s/125*100}%)">${esc(l)}</span></div>`).join('');
@@ -331,7 +331,7 @@ const scenes=[
 ['Goodnight, Mr. Mayor!','28:00','Gumbo hides from bath time, wears a bubble crown and says goodbye.']];
 document.getElementById('scenes').innerHTML=scenes.map(([t,m,d])=>`<li><b>${esc(t)}</b> <span>${esc(m)}</span><br>${esc(d)}</li>`).join('');
 const bh=[1302,1302,1302,1282,1282,1302,1302,1322,1302,1322];
-document.getElementById('boards').innerHTML=scenes.map(([t,m],i)=>{const n=String(i+1).padStart(2,'0');return `<figure style="margin:0 0 22px"><img src="img/board_${n}.jpg?v=1218" alt="Scene ${i+1} storyboard page: ${esc(t)}" loading="lazy" width="1600" height="${bh[i]}"><figcaption>Scene ${i+1}: ${esc(t)} (from ${esc(m)})</figcaption></figure>`}).join('');
+document.getElementById('boards').innerHTML=scenes.map(([t,m],i)=>{const n=String(i+1).padStart(2,'0');return `<figure style="margin:0 0 22px"><img src="img/board_${n}.jpg?v=1220" alt="Scene ${i+1} storyboard page: ${esc(t)}" loading="lazy" width="1600" height="${bh[i]}"><figcaption>Scene ${i+1}: ${esc(t)} (from ${esc(m)})</figcaption></figure>`}).join('');
 
 const appr=[['side','Hudson, Richard, the squirrels, the props and the sets'],['look','The look of the test stills'],['board','The Episode 1 storyboard (34 stills)']];
 document.getElementById('appr').innerHTML=appr.map(([k,t])=>`<div class="q"><h3>${esc(t)}</h3><div class="choice" role="radiogroup" aria-label="${esc(t)}">
