@@ -96,17 +96,31 @@ footer{color:var(--soft);font-size:14px}
  </div>
 </section>
 
-<nav class="scroll" aria-label="Sections"><a href="#dec20">Your 20 Dec notes</a><a href="#newgumbo">New Gumbo</a><a href="#livingroom">Living room</a><a href="#sizes">Sizes</a><a href="#christmas">Christmas video</a><a href="script.html">Script room</a><a href="#dec19">Your 19 Dec notes</a><a href="#cast">The cast</a><a href="#episode">Episode 1</a><a href="#storyboard">Storyboard</a><a href="#sidecast">Everyone else</a><a href="#test">Test stills</a><a href="#answers">Your answers</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#dec20">Your 20 Dec notes</a><a href="#bedroom">Bedroom</a><a href="#newgumbo">New Gumbo</a><a href="#livingroom">Living room</a><a href="#sizes">Sizes</a><a href="#christmas">Christmas video</a><a href="script.html">Script room</a><a href="#dec19">Your 19 Dec notes</a><a href="#cast">The cast</a><a href="#episode">Episode 1</a><a href="#storyboard">Storyboard</a><a href="#sidecast">Everyone else</a><a href="#test">Test stills</a><a href="#answers">Your answers</a></nav>
 
 <section class="band" id="dec20">
  <div class="wrap">
   <h2>Your 20 Dec notes, and what we're doing</h2>
   <ul class="ok">
    <li><b>One squirrel, the little one.</b> The big and middle squirrels are gone. Your script in the <a href="script.html">Script room</a> now has just the little squirrel: Hudson's morning count becomes "Wait! It's the SAME one!", the tree shows one fluffy tail, and the little squirrel says "I'm sorry. I wanted to play too." The little squirrel also comes to the playdate at the end. Change any line you like in the Script room.</li>
-   <li><b>Gumbo's bedroom gets a new look</b>, trendier and in the same style as your living room. We'll show you the new room before it goes into the storyboard.</li>
+   <li><b>Gumbo's bedroom has a new look</b>, trendier and in the same style as your living room: see <a href="#bedroom">the new bedroom</a>. Once you're happy with it, it goes into the storyboard.</li>
    <li><b>The plan:</b> finish the Episode 1 storyboard first, then make the Christmas video, and launch both on the same day.</li>
    <li><b>Coco and Rusty:</b> Pepper is now Coco, with COCO on her tag, and the horse is Rusty.</li>
   </ul>
+ </div>
+</section>
+
+<section class="band" id="bedroom">
+ <div class="wrap">
+  <h2>Gumbo's new bedroom, to match your living room</h2>
+  <p>We kept the big round window over the park, Gumbo's own bed and room for him to run to the window. The rest is new: soft white walls, warm oak floors, a grey woven rug, brass lamps with white shades, a floating shelf, a plant and a print with no words, all in the same style as your living room.</p>
+  <div class="grid2">
+   <figure><img src="img/bedroom_sunrise.jpg?v=1221" alt="Gumbo's new bedroom at sunrise: a grey bed, a walnut nightstand, his grey dog bed under a floating shelf and a big round window over Central Park" width="1344" height="756" loading="lazy"><figcaption>Morning (scene 1)</figcaption></figure>
+   <figure><img src="img/bedroom_sunset.jpg?v=1221" alt="The same bedroom at sunset with both lamps on" width="1344" height="756" loading="lazy"><figcaption>Sunset, lamps on (scene 10)</figcaption></figure>
+   <figure><img src="img/bedroom_dog_height.jpg?v=1221" alt="The bedroom from low down at Gumbo's height, looking from the bed toward the round window" width="1344" height="756" loading="lazy"><figcaption>From Gumbo's height</figcaption></figure>
+   <figure><img src="img/side_set_sunrise.jpg" alt="The old bedroom with curtains, wood panelling and a patterned rug" width="1344" height="756" loading="lazy"><figcaption>The old bedroom, for comparison</figcaption></figure>
+  </div>
+  <p class="note">Three small things to decide, in Your answers below: should a toy basket sit next to Gumbo's bed, should the round window have light curtains, and should both lamps be on at sunset or only the one by the bed?</p>
  </div>
 </section>
 
@@ -370,7 +384,8 @@ const qs3=[
 ['The new Gumbo','Is he right? Which style do you like: 3D like the other dogs, or the painted one? And should his chest patch stay, get smaller, or go?'],
 ['Gumbo\'s size','On the size chart he is 45, a bit taller than Coco and well under Cloud. Is that right, or should he be bigger or smaller? Anything else, like what he sounds like?'],
 ['Your living room','Does the cartoon room look like home? Do you want a TV back on the wall?'],
-['The Christmas video','Which idea do you like: 1, 2 or 3? And does your other take of "Little Paws and Great Big Hearts" sing Boogie instead of Bandit?']];
+['The Christmas video','Which idea do you like: 1, 2 or 3? And does your other take of "Little Paws and Great Big Hearts" sing Boogie instead of Bandit?'],
+['Gumbo\'s bedroom','Do you like the new room? Should a toy basket sit next to his bed? Should the round window have light curtains? At sunset, both lamps on or only the one by the bed?']];
 document.getElementById('qs3').innerHTML=qs3.map(([t,d],i)=>`<div class="q"><h3>${esc(t)}</h3><p>${esc(d)}</p><textarea id="r3_${i}" aria-label="${esc(t)}"></textarea></div>`).join('');
 
 const KEY='cb_review_v5';
