@@ -142,14 +142,14 @@ footer{color:var(--soft);font-size:14px}
 <section class="band green" id="livingroom">
  <div class="wrap">
   <h2>Your living room as a cartoon set</h2>
-  <p>We drew these from your photos: the grey sectional with the white star pillow, the wood coffee table with the chess set, the five-arm lamp and the silver arc lamp, the grey tufted dining chairs and the curved windows over Central Park. There are no dogs in them yet. Once you approve, Gumbo goes in, starting with scene 10.</p>
+  <p>We drew these from your photos: the grey sectional with the white star pillow, the coffee table with the chess set, the five-arm lamp and the silver arc lamp, the grey tufted dining chairs and the curved windows over Central Park. On 22 Dec we matched the colors to your new photos: a white cabinet, a grey coffee table, a grey rug, a lighter floor and your TVs on the wall. You said the new room is perfect, so Gumbo goes in next.</p>
   <div class="grid2">
-   <figure><img src="img/living_day.jpg?v=1220" alt="Cartoon living room in daylight with the grey sectional and Central Park through the windows" width="1344" height="756" loading="lazy"><figcaption>Daytime</figcaption></figure>
-   <figure><img src="img/living_evening.jpg?v=1220" alt="The same living room at dusk with the lamps on" width="1344" height="756" loading="lazy"><figcaption>Evening, lamps on</figcaption></figure>
-   <figure><img src="img/living_dog.jpg?v=1220" alt="The living room seen from low down, at a small dog's height" width="1344" height="756" loading="lazy"><figcaption>From Gumbo's height</figcaption></figure>
-   <figure><img src="img/living_windows.jpg?v=1220" alt="The curved windows and grey tufted dining chairs" width="1344" height="756" loading="lazy"><figcaption>The dining windows</figcaption></figure>
+   <figure><img src="img/living_day.jpg?v=1222" alt="Cartoon living room in daylight with the grey sectional and Central Park through the windows" width="1344" height="756" loading="lazy"><figcaption>Daytime</figcaption></figure>
+   <figure><img src="img/living_evening.jpg?v=1222" alt="The same living room at dusk with the lamps on" width="1344" height="756" loading="lazy"><figcaption>Evening, lamps on</figcaption></figure>
+   <figure><img src="img/living_dog.jpg?v=1222" alt="The living room seen from low down, at a small dog's height" width="1344" height="756" loading="lazy"><figcaption>From Gumbo's height</figcaption></figure>
+   <figure><img src="img/living_windows.jpg?v=1222" alt="The curved windows and grey tufted dining chairs" width="1344" height="756" loading="lazy"><figcaption>The dining windows</figcaption></figure>
   </div>
-  <p class="note">We left out the TVs on the wall and the cap and remote on the coffee table to keep the room tidy. Tell us if you want a TV back.</p>
+  <p class="note">The TVs stay switched off, and we left the cap off the coffee table to keep the room tidy.</p>
  </div>
 </section>
 
@@ -383,7 +383,7 @@ const qs3=[
 ['The Christmas episode','We\'ll make it after the Episode 1 storyboard and launch both on the same day. What happens in it, and which songs go in? Is Santa in it, and does Rusty the horse come early?'],
 ['The new Gumbo','Is he right? Which style do you like: 3D like the other dogs, or the painted one? And should his chest patch stay, get smaller, or go?'],
 ['Gumbo\'s size','On the size chart he is 45, a bit taller than Coco and well under Cloud. Is that right, or should he be bigger or smaller? Anything else, like what he sounds like?'],
-['Your living room','Does the cartoon room look like home? Do you want a TV back on the wall?'],
+['Your living room','Does the cartoon room look like home now? Anything else to change?'],
 ['The Christmas video','Which idea do you like: 1, 2 or 3? And does your other take of "Little Paws and Great Big Hearts" sing Boogie instead of Bandit?'],
 ['Gumbo\'s bedroom','Do you like the new room? Should a toy basket sit next to his bed? Should the round window have light curtains? At sunset, both lamps on or only the one by the bed?']];
 document.getElementById('qs3').innerHTML=qs3.map(([t,d],i)=>`<div class="q"><h3>${esc(t)}</h3><p>${esc(d)}</p><textarea id="r3_${i}" aria-label="${esc(t)}"></textarea></div>`).join('');
